@@ -179,8 +179,8 @@ d.eddy.raw[d.eddy.raw$SWC_1_1_1 == no.dat.value , 'SWC_1_1_1' ] <- NA
 
 d.eddy.daily <- data.frame()
 
-#unique.dates <- unique(d.eddy.raw$date)
-#len.unique.dates <- length(unique.dates)
+unique.dates <- unique(d.eddy.raw$date)
+len.unique.dates <- length(unique.dates)
 
 #head(unique.dates)
 #tail(unique.dates)

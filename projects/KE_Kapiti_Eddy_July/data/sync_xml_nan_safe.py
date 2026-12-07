@@ -2,7 +2,7 @@ import pandas as pd
 import re
 
 # Paths according to parent-child workflow
-child_path = 'Weighted_species_params_child.xlsx'
+child_path = 'calibration/Weighted_species_params_child.xlsx'
 xml_path = '../KE_Kapiti_speciesparameters_GLOBAL.xml'
 
 # Load data from CHILD

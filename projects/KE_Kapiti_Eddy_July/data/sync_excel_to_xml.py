@@ -4,8 +4,8 @@ import openpyxl
 import os
 
 # Paths
-master_xlsm_path = 'Weighted_species_params_master_temp.xlsm' if os.path.exists('Weighted_species_params_master_temp.xlsm') else 'Weighted_species_params_master.xlsm'
-child_xlsx_path = 'Weighted_species_params_child.xlsx'
+master_xlsm_path = 'calibration/Weighted_species_params_master_temp.xlsm' if os.path.exists('calibration/Weighted_species_params_master_temp.xlsm') else 'calibration/Weighted_species_params_master.xlsm'
+child_xlsx_path = 'calibration/Weighted_species_params_child.xlsx'
 xml_path = '../KE_Kapiti_speciesparameters_GLOBAL_master.xml'
 events_xml_path = '../KE_Kapiti_events_eddy.xml'
 

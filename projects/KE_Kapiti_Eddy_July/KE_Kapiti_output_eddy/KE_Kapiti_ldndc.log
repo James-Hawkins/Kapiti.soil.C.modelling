@@ -1,6 +1,6 @@
-[22816]  LandscapeDNDC 1.36 (revision -1)  2024-07-11 14:47
-[22816]  Mon Nov 09 11:12:33 E. Africa Standard Time 2026
-[22816]  running on host "UNKNOWN_HOSTNAME"
+[52452]  LandscapeDNDC 1.36 (revision -1)  2024-07-11 14:47
+[52452]  Mon Dec 07 05:40:58 E. Africa Standard Time 2026
+[52452]  running on host "UNKNOWN_HOSTNAME"
 [  ] {0-03-01 00:00:00} ==== project "KE_Kapiti_eddy.ldndc" ====
 [  ] {0-03-01 00:00:00} running crabmeat library version 0.13.0 (<unknown>)
 [  ] {2010-01-01 00:00:00} clk=2010-01-01-01/24->2024-12-05-01  clock=63424512000  dt=3600
@@ -15,7 +15,8 @@
 [II] {2010-01-01 00:00:00} Porosity of stratum 1 was smaller than estimated maximum water saturation and was increased from 0.37261 to 0.40736
 [II] {2010-01-01 00:00:00} Maximum water filled pore space of stratum 1 not initialized, estimated value: 1
 [II] {2010-01-01 00:00:00} Minimum water filled pore space of stratum 1 not initialized, estimated value: 0.471082
-[II] {2010-01-01 00:00:00} Minimum water filled pore space exceeded wilting point in stratum 1. Minimum water filled pore space changed to: 0.117771 [m3 m-3]
+[II] {2010-01-01 00:00:00} Field capacity exceeded porosity minus macropores in stratum 1. Porosity changed to: 0.45 [m3 m-3]
+[II] {2010-01-01 00:00:00} Minimum water filled pore space exceeded wilting point in stratum 1. Minimum water filled pore space changed to: 0.112222 [m3 m-3]
 [II] {2010-01-01 00:00:00} STRATUM (0.1-0.2m) 2:
 [II] {2010-01-01 00:00:00} Determined soil type of stratum 2: sandy loam
 [II] {2010-01-01 00:00:00} Porosity of stratum 2 not initialized, estimated value (without stones): 39.2221 [%]
@@ -24,7 +25,8 @@
 [II] {2010-01-01 00:00:00} Porosity of stratum 2 was smaller than estimated maximum water saturation and was increased from 0.37261 to 0.40736
 [II] {2010-01-01 00:00:00} Maximum water filled pore space of stratum 2 not initialized, estimated value: 1
 [II] {2010-01-01 00:00:00} Minimum water filled pore space of stratum 2 not initialized, estimated value: 0.471082
-[II] {2010-01-01 00:00:00} Minimum water filled pore space exceeded wilting point in stratum 2. Minimum water filled pore space changed to: 0.350979 [m3 m-3]
+[II] {2010-01-01 00:00:00} Field capacity exceeded porosity minus macropores in stratum 2. Porosity changed to: 0.45 [m3 m-3]
+[II] {2010-01-01 00:00:00} Minimum water filled pore space exceeded wilting point in stratum 2. Minimum water filled pore space changed to: 0.334444 [m3 m-3]
 [II] {2010-01-01 00:00:00} STRATUM (0.2-0.3m) 3:
 [II] {2010-01-01 00:00:00} Determined soil type of stratum 3: sandy loam
 [II] {2010-01-01 00:00:00} Porosity of stratum 3 not initialized, estimated value (without stones): 39.2221 [%]

@@ -4,9 +4,9 @@ import os
 
 # CONFIGURATION
 CSV_PATH = 'Species_params_GEMINI_populated.csv'
-MASTER_XLSM = 'Weighted_species_params_master.xlsm'
-CHILD_XLSX = 'Weighted_species_params_child.xlsx'
-TEMP_MASTER = 'Weighted_species_params_master_temp.xlsm'
+MASTER_XLSM = 'calibration/Weighted_species_params_master.xlsm'
+CHILD_XLSX = 'calibration/Weighted_species_params_child.xlsx'
+TEMP_MASTER = 'calibration/Weighted_species_params_master_temp.xlsm'
 
 # Mapping XLSX column headers to CSV scientific names
 # Note: Using the column names exactly as they appear in the XLSM

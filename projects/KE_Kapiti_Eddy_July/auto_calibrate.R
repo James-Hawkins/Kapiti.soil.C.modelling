@@ -2,9 +2,9 @@ library(stringr)
 batch_mode <- TRUE
 
 # Paths
-calibr8_csv <- 'KE_Kapiti_output_eddy/R_scripts/Calibr8.csv'
+calibr8_csv <- 'data/calibration/Calibr8.csv'
 metrics_csv <- 'KE_Kapiti_output_eddy/R_scripts/metrics.csv'
-state_csv <- 'KE_Kapiti_output_eddy/R_scripts/state_new.csv'
+state_csv <- 'data/calibration/state_new.csv'
 bat_file <- 'KE_Kapiti_eddy.bat'
 valid8_r <- 'KE_Kapiti_output_eddy/valid8.R'
 

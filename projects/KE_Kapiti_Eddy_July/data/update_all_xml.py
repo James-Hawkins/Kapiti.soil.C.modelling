@@ -2,7 +2,7 @@ import openpyxl
 import re
 import os
 
-xlsm_path = 'Weighted_species_params_master.xlsm'
+xlsm_path = 'calibration/Weighted_species_params_master.xlsm'
 species_xml_path = '../KE_Kapiti_speciesparameters_GLOBAL.xml'
 events_xml_path = '../KE_Kapiti_events_eddy.xml'
 

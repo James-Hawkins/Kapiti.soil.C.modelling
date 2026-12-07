@@ -12,12 +12,12 @@ load('L.DNDC.Validate.RData')
 
 
 # Initialize
-source(   'requirements.R')     
+source(   'requirements.R')     ; source('params.R') ; source('gg.params.R') ; source('helpers.R')
 
 
 
 
-# source('Eddy_transform.R')
+ source('eddy.tform.R')
 source('biomass.osv.R')
 
 
@@ -81,7 +81,7 @@ print(paste('nRMSEr for GPP is' ,  metrics[metrics$osv.variable == "r.a.gpp.osv"
 print(paste('nRMSEr for NEE is' ,  metrics[metrics$osv.variable == "r.a.nee.osv" & metrics$period =="all", metric ] ))
 
 
-print(paste('nRMSEr for SWC 5  is' , metrics[metrics$osv.variable == 'r.a.swc.5.cm.osv' & metrics$period =="all", metric ] ))
+print(paste('KGE for SWC 5  is' , metrics[metrics$osv.variable == 'r.a.swc.5.cm.osv' & metrics$period =="all", metric ] ))
 print(paste('nRMSEr for SWC 30  is' , metrics[metrics$osv.variable == 'r.a.swc.30.cm.osv' & metrics$period =="all", metric ] ))
 print(paste('nRMSE for Herb AGB is' , metrics[metrics$osv.variable == "r.a.herb.agb.osv"  & metrics$period =="all", metric ] ))
 
@@ -91,10 +91,10 @@ print(paste('nRMSEr for TER is' , metrics[metrics$osv.variable == "r.a.ter.osv" 
 print(paste('nRMSEr for GPP is' ,  metrics[metrics$osv.variable == "r.a.gpp.osv" & metrics$period =="drought", metric ] ))
 print(paste('nRMSEr for NEE is' ,  metrics[metrics$osv.variable == "r.a.nee.osv" & metrics$period =="drought", metric ] ))
 
-# PLUVIAL
-print(paste('nRMSEr for TER is' , metrics[metrics$osv.variable == "r.a.ter.osv" & metrics$period =="pluvial", metric ] ))
-print(paste('nRMSEr for GPP is' ,  metrics[metrics$osv.variable == "r.a.gpp.osv" & metrics$period =="pluvial", metric ] ))
-print(paste('nRMSEr for NEE is' ,  metrics[metrics$osv.variable == "r.a.nee.osv" & metrics$period =="pluvial", metric ] ))
+# DELUGE
+print(paste('nRMSEr for TER is' , metrics[metrics$osv.variable == "r.a.ter.osv" & metrics$period =="deluge", metric ] ))
+print(paste('nRMSEr for GPP is' ,  metrics[metrics$osv.variable == "r.a.gpp.osv" & metrics$period =="deluge", metric ] ))
+print(paste('nRMSEr for NEE is' ,  metrics[metrics$osv.variable == "r.a.nee.osv" & metrics$period =="deluge", metric ] ))
 
 # OTHER
 print(paste('nRMSEr for TER is' , metrics[metrics$osv.variable == "r.a.ter.osv" & metrics$period =="other", metric ] ))

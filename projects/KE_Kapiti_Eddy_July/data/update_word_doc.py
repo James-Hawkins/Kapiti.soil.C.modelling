@@ -3,8 +3,8 @@ import docx
 import pandas as pd
 import re
 
-xlsm_path = 'Species_params_GEMINI.xlsm'
-weighted_master_path = 'Weighted_species_params_master.xlsm'
+xlsm_path = 'calibration/Species_params_GEMINI.xlsm'
+weighted_master_path = 'calibration/Weighted_species_params_master.xlsm'
 lres_master_path = 'Kapiti_LDNDC_data_Master.xlsx'
 docx_path = 'Species_params_word_table_Template.docx'
 out_docx_path = 'Species_params_word_table_Final.docx'

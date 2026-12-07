@@ -4,7 +4,7 @@ import csv
 import xml.etree.ElementTree as ET
 
 # Paths
-CALIBR8_CSV = r'KE_Kapiti_output_eddy\R_scripts\Calibr8.csv'
+CALIBR8_CSV = r'data\calibration\Calibr8.csv'
 METRICS_CSV = r'KE_Kapiti_output_eddy\R_scripts\metrics.csv'
 STATE_CSV = r'KE_Kapiti_output_eddy\R_scripts\state.csv'
 BAT_FILE = r'KE_Kapiti_eddy.bat'

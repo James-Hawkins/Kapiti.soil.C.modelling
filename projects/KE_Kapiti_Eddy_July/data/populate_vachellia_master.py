@@ -2,9 +2,9 @@ import openpyxl
 import pandas as pd
 import re
 
-source_xlsm = 'Species_params_GEMINI.xlsm'
+source_xlsm = 'calibration/Species_params_GEMINI.xlsm'
 lres_master_path = 'Kapiti_LDNDC_data_Master.xlsx'
-target_xlsm = 'Weighted_species_params_master.xlsm'
+target_xlsm = 'calibration/Weighted_species_params_master.xlsm'
 
 PARENT_SHEETS = {
     'cynodon_dactylon': 'Lresources_PAVI',
@@ -150,6 +150,6 @@ try:
     wb_tgt.save(target_xlsm)
     print(f"Successfully updated {target_xlsm}.")
 except PermissionError:
-    temp_xlsm = 'Weighted_species_params_master_temp.xlsm'
+    temp_xlsm = 'calibration/Weighted_species_params_master_temp.xlsm'
     wb_tgt.save(temp_xlsm)
     print(f"Note: {target_xlsm} is currently open in Excel. Saved updated workbook to {temp_xlsm}.")

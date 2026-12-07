@@ -1,8 +1,8 @@
 import openpyxl
 import os
 
-source_xlsm = 'Species_params_GEMINI.xlsm'
-target_xlsm = 'Weighted_species_params_master.xlsm'
+source_xlsm = 'calibration/Species_params_GEMINI.xlsm'
+target_xlsm = 'calibration/Weighted_species_params_master.xlsm'
 
 def normalize_species(name):
     if not name: return ""

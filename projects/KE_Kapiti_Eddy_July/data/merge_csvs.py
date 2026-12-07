@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 
 backup_path = 'Species_params_GEMINI_populated.csv.backup'
-xlsm_path = 'Species_params_GEMINI.xlsm'
+xlsm_path = 'calibration/Species_params_GEMINI.xlsm'
 
 df_backup = pd.read_csv(backup_path, encoding='utf-8-sig')
 df_new = pd.read_excel(xlsm_path, engine='openpyxl')

@@ -1,6 +1,6 @@
 import openpyxl
 
-file_path = 'Species_params_GEMINI.xlsm'
+file_path = 'calibration/Species_params_GEMINI.xlsm'
 wb = openpyxl.load_workbook(file_path, keep_vba=True)
 ws = wb.active
 

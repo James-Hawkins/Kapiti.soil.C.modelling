@@ -3,7 +3,7 @@ import csv
 import os
 
 source_csv = 'Species_params_GEMINI_populated.csv'
-target_xlsm = 'Weighted_species_params_master.xlsm'
+target_xlsm = 'calibration/Weighted_species_params_master.xlsm'
 
 print(f"Syncing {source_csv} to {target_xlsm}...")
 

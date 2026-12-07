@@ -117,7 +117,7 @@ def main():
 
     command = sys.argv[1]
     
-    excel_path = os.path.abspath('data/Weighted_species_params_master.xlsm')
+    excel_path = os.path.abspath('data/calibration/Weighted_species_params_master.xlsm')
     
     excel = win32com.client.Dispatch("Excel.Application")
     excel.Visible = False
