@@ -23,7 +23,7 @@ To perform a calibration run, ensure `Calibr8.csv` contains your target paramete
 
 ## Critical Files
 -   **Simulation**: `KE_Kapiti_eddy.bat`, `KE_Kapiti_eddy.ldndc`
--   **Site/Soil Data**: `KE_Kapiti_site_eddy_Vertis_July26.xml`, `KE_Kapiti_siteparameters.xml`
+-   **Site/Soil Data**: `KE_Kapiti_site_eddy_calibr8td.xml`, `KE_Kapiti_speciesparameters_GLOBAL_calibr8td.xml`, `KE_Kapiti_siteparameters.xml`
 -   **Validation Logic**: `KE_Kapiti_output_eddy/valid8.R`, `KE_Kapiti_output_eddy/run.all.R`
 -   **Optimization Logs**: `data/calibration/Calibr8.csv`, `data/calibration/state_new.csv`, `KE_Kapiti_output_eddy/metrics.csv`
 

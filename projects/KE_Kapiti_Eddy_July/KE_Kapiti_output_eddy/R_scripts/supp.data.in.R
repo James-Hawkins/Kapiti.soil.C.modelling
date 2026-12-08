@@ -5,14 +5,14 @@ d.all$biom.osv.kg.ha <- NA
 
 for (r in 1:nrow(d.all)){
   
-  curr.date <- d.all[r,'date.time']
+  curr.date <- d.all[r,'date']
   curr.date.month.year <- substr(  curr.date , 1,7)
   
   d.all[r,'year.month'] <- curr.date.month.year 
   
   if (curr.date.month.year %in% biom.osv.unique.months){
     
-    d.all[r,'biom.osv.kg.ha'] <- mean(  biomass[biomass$Month %in% curr.date.month.year ,  'biom.osv.kg.ha'])
+ #   d.all[r,'biom.osv.kg.ha'] <- mean(  biomass[biomass$Month %in% curr.date.month.year ,  'biom.osv.kg.ha'])
     
     precip.tah.677 <-  d.weather.subs[d.weather.subs$date == curr.date, 'precip']
     precip.tah.621 <-  d.weather.subs.621[d.weather.subs.621$date == curr.date, 'precip']

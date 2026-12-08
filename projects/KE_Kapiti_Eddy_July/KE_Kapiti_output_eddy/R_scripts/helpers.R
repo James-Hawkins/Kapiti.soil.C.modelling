@@ -323,13 +323,13 @@ gg.remv.dims <<- function( plot ){
 }
 
 
-gg.biom <<- function(  LM.1 ,  LS.1,  LM.2 ,  LS.2 ,  LM.3,  LS.3 ,  LM.4 ,  LS.4   ){
+gg.biom <<- function(  LM.1 ,  LS.1,  LM.2 ,  LS.2 ,  LM.3,  LS.3 ,  LM.4 ,  LS.4  , MODIS  ){
   
   test <- function(){
     
     
-    LM.1 <- TRUE
-    LS.1 <- TRUE
+    LM.1 <-  FALSE
+    LS.1 <-  FALSE
   
     LM.2 <- FALSE
     LS.2 <- FALSE
@@ -340,12 +340,16 @@ gg.biom <<- function(  LM.1 ,  LS.1,  LM.2 ,  LS.2 ,  LM.3,  LS.3 ,  LM.4 ,  LS.
     LM.4 <- FALSE
     LS.4 <- FALSE
     
+    MODIS <- TRUE
+    
   }
   
   
+  # NPP.sim.2.DM
+  
 
   plot  <-   gg.theme  %>%   +  
-    geom_line( d.all , mapping = aes(x = date, y =  ag.biom.grass.delta.Mg.ha , color=    p.ln.colr.obsv  ) 
+    geom_line( d.all , mapping = aes(x = date, y =   ag.biom.grass.delta.Mg.ha, color=     "L-DNDC") 
                , linewidth = p.ln.width 
     ) +
     
@@ -413,11 +417,11 @@ gg.biom <<- function(  LM.1 ,  LS.1,  LM.2 ,  LS.2 ,  LM.3,  LS.3 ,  LM.4 ,  LS.
     ) +
     ylab(gg.valid.agb.y.lab ) 
   
-  
-plot  <-  plot  %>% +  
-    geom_line(d.all , mapping = aes(x = date, y = osv.biom.Mg.ha.ALL  ) , color = p.ln.colr.mod.ub
-                 , linewidth = p.ln.width 
-    ) 
+
+#plot  <-#  plot  %>% +  
+    #geom_line(d.all , mapping = aes(x = date, y = osv.biomass.Mg.ha.yr.MODIS  ) , color = p.ln.colr.mod.ub
+       #          , linewidth = p.ln.width 
+  #  ) 
  # geom_point(d.all , mapping = aes(x = date, y = osv.biom.Mg.ha.LM1  , color = 'LM1') 
              # , linewidth = p.ln.width 
 #  ) +
@@ -443,6 +447,12 @@ plot  <-  plot  %>% +
              # , linewidth = p.ln.width 
  # ) 
 
+if ( MODIS == TRUE ){
+  plot  <-  plot  %>% +  
+    geom_line(d.all , mapping = aes(x = date, y = osv.biomass.Mg.ha.yr.MODIS  ) , color = p.ln.colr.obsv
+              , linewidth = p.ln.width 
+    ) 
+}
 
 if ( LM.1 == TRUE ){
 plot  <-       plot   %>%   +  
@@ -1056,8 +1066,11 @@ gen.seasonal.sum.plot <<- function( series ){
 
 gen.bias.corrct <<- function( value , mean ,mn.osv  ,  mean.rel.bias ,    ratio.sd  ){
   
+  # Test:  value <- 4 ; mean <- 3 ; mn.osv <- 3.2 ; mean.rel.bias <- 1.1 ; ratio.sd <- 0.1
   
-  bias.corrected <-   (  value - mean ) *   ratio.sd + mn.osv  
+  value.bc <- value / mean.rel.bias
+  
+  bias.corrected <-   (  value.bc - mean ) *   ratio.sd + mn.osv  
   
   if ( bias.corrected < 0) {  bias.corrected <- 0 }
   

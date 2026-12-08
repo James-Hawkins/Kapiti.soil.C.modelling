@@ -17,7 +17,28 @@ ect.biomass[ect.biomass$cage.ID == "LM2",'biomass.dry.weight.Mg.ha']
 
 
 
+# MODIS data
+d.all$osv.biomass.Mg.ha.yr.MODIS <- NA
+d.all$osv.biomass.Mg.ha.d.MODIS <- NA
 
+for (d in 1 : nrow(modis)  ){
+  
+  # d <- 1
+  
+  date <- as.Date(modis[d, 'date'])
+  
+  biomass <- modis[modis$date == date , 'biom.osv.kg.ha.d']
+  
+  d.all[  d.all$date == date ,   'osv.biomass.Mg.ha.yr.MODIS'] <- 365*biomass  /1000
+  d.all[  d.all$date == date ,   'osv.biomass.Mg.ha.d.MODIS'] <- biomass  /1000
+  
+  
+}
+
+#d.all$osv.biomass.Mg.ha.MODIS
+
+
+if (FALSE){
 
 # Biomass data
 for (d in 1 : nrow(ect.biomass)  ){
@@ -178,7 +199,7 @@ yield <- function(){for (d in d.all$date) {
 #unique(d.all$osv.biom.delta.Mg.ha.LM2)
 
 
-
+}
 
 
 d.all <<-   d.all

@@ -35,6 +35,14 @@
 </plant>
 </event>
 
+<event type="plant" time="2010-01-01/24" >
+<plant type= "GRASS.HYBRID.1">
+<grass initialbiomass="1823" heightmax="0.756061429"  fractionalcover="0.99"  rootingdepth = "1.164015351" />
+</plant>
+</event>
+
+
+
 
 </event>
 
@@ -44,25 +52,14 @@
 
 
 
-<event type="plant" time="2010-01-01/24" >
-<plant type= "HYBRID.ALL">
-<grass initialbiomass="1823" heightmax="0.756061429"  fractionalcover="0.99"  rootingdepth = "1.164015351" />
+
+
+
+<event type="plant" time="2006-01-01/24" >
+<plant type="ACTO" >
+<wood treenumber="17.5" dbh="0.15" heightmax="3.25"/>
 </plant>
 </event>
-
-
-<event type="plant" time="2010-01-01/24" >
-<plant type ="BUAF" >
-<wood treenumber="1" dbh="0.80" heightmax="10.0"/>
-</plant>
-</event>
-
-<event type="plant" time="2010-01-01/24" >
-<plant type="HYBRID.SHRUB" >
-<wood treenumber= "25.5"  dbh="0.15" heightmax="5"  />
-</plant>
-</event>
-
 
 
 
@@ -81,6 +78,21 @@
 
 
 <!--      WOODY BIOMASS         
+
+<event type="plant" time="2010-01-01/24" >
+<plant type="HYBRID.SHRUB" >
+<wood treenumber= "0"  dbh="0.15" heightmax="5"  />
+</plant>
+</event>
+
+
+
+<event type="plant" time="2010-01-01/24" >
+<plant type ="BUAF" >
+<wood treenumber="1" dbh="0.80" heightmax="10.0"/>
+</plant>
+</event>
+
 
 <event type="plant" time="1990-01-01/24" >
 <plant type= "GRASS.HYBRID.1">
@@ -120,6 +132,28 @@
 -->
 
 
+<event type="plant" time="2006-01-01/24" >
+<plant type="GRASS.HYBRID.1.jn19">
+<grass initialbiomass="781" heightmax="1.343278"  fractionalcover="0.70"  rootingdepth = "1.963124" />
+</plant>
+</event>
+
+
+<event type="plant" time="2006-01-01/24" >
+<plant type="FORB.HYBRID.1.jn19">
+<crop initialbiomass="350" heightmax="0.4"  fractionalcover="0.27"  rootingdepth = "0.6" />
+</plant>
+</event>
+
+
+
+
+
+
+
+
+
+
 
 <!--      GRAZING          -->
 
@@ -127,12 +161,12 @@
 
 <!--      WILD HERBIVORES       -->
 <!--  ENTIRE PERIOD  -->
-<event type="graze" schedule ="2010-01-01 -> 2018-00-01" >
-<graze livestock="sheep" headcount="3" grazinghours="12" />
+<event type="graze" schedule ="2006-01-01 -> 2018-00-01" >
+<graze livestock="sheep" headcount="5" grazinghours="12" />
 </event>
 
-<event type="graze" schedule ="2010-01-01 -> 2018-00-01" >
-<graze livestock="cattle" headcount="3.5" grazinghours="8" />
+<event type="graze" schedule ="2006-01-01 -> 2018-00-01" >
+<graze livestock="cattle" headcount="5" grazinghours="8" />
 </event>
 
 
@@ -140,7 +174,7 @@
 
 <!--  1st Period of bomas -->
 <event type="graze" schedule ="2018-00-02 -> 2019-10-01" >
-<graze livestock="cattle" headcount="10" grazinghours="24" />
+<graze livestock="cattle" headcount="10" grazinghours="12" />
 </event>
 
 

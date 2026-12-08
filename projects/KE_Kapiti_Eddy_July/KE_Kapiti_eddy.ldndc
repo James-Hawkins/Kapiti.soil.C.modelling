@@ -15,7 +15,7 @@
 
 
 	
-		<schedule time="2010-01-01/24 -> 2024-12-05"/>
+		<schedule time="2006-01-01/24 -> 2024-12-05"/>
 	
 
 	
@@ -36,7 +36,7 @@
 
 <sources sourceprefix="KE_Kapiti_Eddy_July/KE_Kapiti_">
 
-<site source="site_eddy_calibr8td.xml"/>
+<site source="site_eddy_jn19.xml"/>
 
 <!--
 <site source="site_eddy_Vert_P4_r.xml"/>

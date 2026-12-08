@@ -7,8 +7,8 @@
   
 
   # Systematic validation metrics
-  all.condition.deluge <<- (  d.all$period.ag.drt == periods.ag.drought.high & d.all$variable.status  & !(d.all$omit.period.2) & !is.na(d.all$period ))
-  all.condition.drought <<- (  d.all$period.ag.drt ==   periods.ag.drought.low & d.all$variable.status & !(d.all$omit.period.2) & !is.na(d.all$period ))
+  all.condition.deluge <<- (  d.all$period.ag.drt == periods.ag.drought[2] & d.all$variable.status  & !(d.all$omit.period.2) & !is.na(d.all$period ))
+  all.condition.drought <<- (  d.all$period.ag.drt ==   periods.ag.drought[1] & d.all$variable.status & !(d.all$omit.period.2) & !is.na(d.all$period ))
   all.condition.drought.plus.covid <<- (d.all$period.ag.drt == periods.ag.drought.low  & d.all$variable.status  & !is.na(d.all$period ))
   
   all.condition.normal <<- (d.all$period.ag.drt == periods.ag.drought.norm & d.all$variable.status & !(d.all$omit.period.2) & !is.na(d.all$period ))
@@ -27,23 +27,31 @@
     , period =  c( rep(periods.ag.drought.high ,length(sim.metric.vars)) , rep(periods.ag.drought.low,length(sim.metric.vars))  , rep(periods.ag.drought.norm ,length(sim.metric.vars) ) , rep(period.all,length(sim.metric.vars) )  )
   )
   
+
+  
   
   # View(biases)
   
   for (r in 1:nrow(biases)  ) {
     
-    # test: r <- 4
+    # test: r <- 8
     
     cur.sim.var <- biases[ r, 'sim.variable' ]
     cur.period <- biases[ r, 'period' ]
     
     osv.var <- osv.metric.vars[  which(sim.metric.vars == cur.sim.var   )  ]
     
-    if (cur.period == periods.ag.drought.high & osv.var != "r.a.herb.agb.osv"  ){ condition <- all.condition.deluge 
-    } else if (cur.period == periods.ag.drought.high & osv.var == "r.a.herb.agb.osv"  ) {  next 
+    if (cur.period == periods.ag.drought.high 
+       # & osv.var != "r.a.herb.agb.osv" 
+        ){ condition <- all.condition.deluge 
+  #  } else if (cur.period == periods.ag.drought.high & osv.var == "r.a.herb.agb.osv"  ) {  next 
       
-    } else if (cur.period == periods.ag.drought.low & osv.var != "r.a.herb.agb.osv" ){ condition <- all.condition.drought 
-    } else if (cur.period == periods.ag.drought.low & osv.var == "r.a.herb.agb.osv" ){ condition <- all.condition.drought.plus.covid  
+    } else if (cur.period == periods.ag.drought.low ){
+             #  & osv.var != "r.a.herb.agb.osv" )
+       condition <- all.condition.drought 
+    #} #else if (cur.period == periods.ag.drought.low 
+               #& osv.var == "r.a.herb.agb.osv" 
+              # ){ condition <- all.condition.drought.plus.covid  
     
     
     } else if (cur.period == 'normal'){ condition <- all.condition.normal 
@@ -138,6 +146,7 @@
         raw.sim.var <- sim.metric.vars[ which(sim.metric.vars.bc == v)   ]
         
         
+  
         cur.sim.var <- d.all[ r ,raw.sim.var]
         
          bias.df.cond <- (biases$sim.variable == raw.sim.var & biases$period == cur.period)

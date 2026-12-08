@@ -8,7 +8,6 @@ d.physio.all  <<- read.csv(str_c( R.back , 'KE_Kapiti_physiology-daily.csv'))
 d.watr  <<- read.csv(str_c( R.back , 'KE_Kapiti_watercycle-daily.csv'))
 
 
-
 # Rename columns
 names(d.sl.chem)[6] <- 'emis.hetero'
 
@@ -33,12 +32,18 @@ names(d.physio.all)[37] <- 'bg.biom.kg.m2'
 names(d.physio.all)[38] <- 'ag.biom.kg.m2'
 
 
-names(d.physio.all)[39] <- 'lai.sim'
 
+
+#d.physio.all$date <- as.Date(d.physio.all$date.time, format = "%d-%m-%Y %H:%M")
+d.physio.all$date <- as.Date(d.physio.all$date.time, format = "%Y-%m-%d %H:%M")
+
+d.physio.all <- d.physio.all[ , c( which(colnames(d.physio.all) != 'date.time'))  ]
+
+d.physio.all$biom.kg.m2 <- d.physio.all$ag.biom.kg.m2 + d.physio.all$bg.biom.kg.m2 
 
 physio.in.cols.2.keep <<- c(
   
- 'date.time'
+ 'date'
  , 'species'
 ,'maint.resp'
  , 'transp.resp'
@@ -58,6 +63,7 @@ physio.in.cols.2.keep <<- c(
   
  ,'bg.biom.kg.m2'
 ,'ag.biom.kg.m2'
+, 'biom.kg.m2'
 
 )
 
@@ -92,6 +98,7 @@ all.grass.species <- c(
   
   , 'HYBR1'
   , 'HYBRID.ALL'
+  ,  'HYBRID.ALL.jn19'
   
 )
 
@@ -118,7 +125,6 @@ d.physio.trees <- d.physio.all
 #nrow(d.physio.trees)
 
 
-
 #nrow(d.physio.all)
 
 if (   length(unique(d.physio.all$species )  ) > 1 ) {  d.physio <- d.physio.all[ d.physio.all$species == species.str.id.all   ,]
@@ -132,42 +138,47 @@ if (   length(  unique(d.physio.all$species )  ) == 1 ) { unique.species.grass <
 d.physio[  , 'ag.biom.grass.delta.kg.m2' ]  <- 0
 
 #if (   length(  unique(d.physio.all$species )  ) > 1 ) {
+
+nrow(d.sl.chem) ; nrow(d.physio)
+
   
-for (d in d.physio$date.time)  {
+for (d in d.physio$date )  {
     
-    # d <- d.physio$date.time[6000]
+    # d <- d.physio$date[5449]
     
-    d.all.cond.grass <- (d.physio.all$date.time == d & d.physio.all$species %in% unique.species.grass )
-    d.all.cond.trees <- (d.physio.all$date.time == d & d.physio.all$species %in% unique.species.trees)
-    
-    
-    #  d.physio[d.physio$date.time == d , 'ag.biom.grass.kg.m2'] <- sum(d.physio.all[  d.all.cond.grass   ,   'ag.biom.kg.m2' ]  )
-    # d.physio[d.physio$date.time == d , 'bg.biom.grass.kg.m2'] <- sum(d.physio.all[  d.all.cond.grass   ,   'bg.biom.kg.m2' ]  )
-    #d.physio[d.physio$date.time == d , 'lai.sim.grass'] <- sum(d.physio.all[  d.all.cond.grass   ,   'lai.sim' ]  )
-    
-    # d.physio[d.physio$date.time == d , 'co2.upt.grass'] <- sum(d.physio.all[  d.all.cond.grass   ,   'co2.upt' ]  )
+   # d.all.cond.grass <- (d.physio.all$date == d & d.physio.all$species %in% unique.species.grass )
+   # d.all.cond.trees <- (d.physio.all$date == d & d.physio.all$species %in% unique.species.trees)
     
     
-    # d.physio[d.physio$date.time == d , 'ag.biom.trees.kg.m2'] <- sum(d.physio.all[    d.all.cond.trees   ,   'ag.biom.kg.m2' ]  )
-    # d.physio[d.physio$date.time == d , 'bg.biom.trees.kg.m2'] <- sum(d.physio.all[    d.all.cond.trees  ,   'bg.biom.kg.m2' ]  )
-    # d.physio[d.physio$date.time == d , 'lai.sim.trees'] <- sum(d.physio.all[  d.all.cond.trees    ,   'lai.sim' ]  )
-    # d.physio[d.physio$date.time == d , 'co2.upt.trees'] <- sum(d.physio.all[  d.all.cond.trees   ,   'co2.upt' ]  )
+    #  d.physio[d.physio$date == d , 'ag.biom.grass.kg.m2'] <- sum(d.physio.all[  d.all.cond.grass   ,   'ag.biom.kg.m2' ]  )
+    # d.physio[d.physio$date == d , 'bg.biom.grass.kg.m2'] <- sum(d.physio.all[  d.all.cond.grass   ,   'bg.biom.kg.m2' ]  )
+    #d.physio[d.physio$date == d , 'lai.sim.grass'] <- sum(d.physio.all[  d.all.cond.grass   ,   'lai.sim' ]  )
+    
+    # d.physio[d.physio$date == d , 'co2.upt.grass'] <- sum(d.physio.all[  d.all.cond.grass   ,   'co2.upt' ]  )
+    
+    
+    # d.physio[d.physio$date == d , 'ag.biom.trees.kg.m2'] <- sum(d.physio.all[    d.all.cond.trees   ,   'ag.biom.kg.m2' ]  )
+    # d.physio[d.physio$date == d , 'bg.biom.trees.kg.m2'] <- sum(d.physio.all[    d.all.cond.trees  ,   'bg.biom.kg.m2' ]  )
+    # d.physio[d.physio$date == d , 'lai.sim.trees'] <- sum(d.physio.all[  d.all.cond.trees    ,   'lai.sim' ]  )
+    # d.physio[d.physio$date == d , 'co2.upt.trees'] <- sum(d.physio.all[  d.all.cond.trees   ,   'co2.upt' ]  )
     
     
     
     # date <- ordered.dates[d]
-    prev.date <- d.physio$date.time[   (which(d == d.physio$date.time)-1) ]
+    prev.date <- d.physio$date[   (which(d == d.physio$date)-1) ]
     
-    delta <- (
+    delta.ag <- (
       
-      sum( d.physio.all[   d.physio.all$date.time ==  d & d.physio.all$species %in%  unique.species.grass     ,  'ag.biom.kg.m2']  ) -
-        sum( d.physio.all[  d.physio.all$date.time ==  prev.date & d.physio.all$species %in% unique.species.grass    ,  'ag.biom.kg.m2']  )
+      sum( d.physio.all[   d.physio.all$date ==  d & d.physio.all$species %in%  c(":ALL:" )     ,  'biom.kg.m2']  ) -
+        sum( d.physio.all[  d.physio.all$date ==  prev.date & d.physio.all$species %in% c(":ALL:" )    ,  'biom.kg.m2']  )
       
     )
     
-    if ( delta > 0 ) {
+
+    
+    if ( delta.ag > 0 ) {
       
-      d.physio[ d.physio$date.time ==   d , 'ag.biom.grass.delta.kg.m2' ]  <- delta
+      d.physio[ d.physio$date ==   d , 'ag.biom.grass.delta.kg.m2' ]  <- delta.ag
       
     } 
   
@@ -220,7 +231,7 @@ d.physio$ag.biom.grass.delta.Mg.ha <- 365 * d.physio$ag.biom.grass.delta.kg.ha /
 #nrow( d.sl.chem)
 #nrow( d.watr)
 
-names(d.watr)[3] <- 'date.time'
+names(d.watr)[3] <- 'date'
 names(d.watr)[5] <- 'precip.sim'
 names(d.watr)[7] <- 'et.sim.mm'
 names(d.watr)[26] <- 'sw.5'
@@ -239,7 +250,7 @@ names(d.watr)[33] <- 'sw.60'
   
   d.sim <- cbind( d.sl.chem$emis.hetero , d.physio)
   
-  # d.all <- cbind( d.all[d.all$date.time %in% d.watr$date , ] , d.watr[d.watr$date %in% d.all$date.time , ] )
+  # d.all <- cbind( d.all[d.all$date %in% d.watr$date , ] , d.watr[d.watr$date %in% d.all$date , ] )
 
 
   #  nrow(d.watr)
@@ -251,12 +262,12 @@ names(d.watr)[33] <- 'sw.60'
   d.sim[ , 'sw.30'] <- d.watr[, 'sw.30']
   d.sim[ , 'et.sim.mm'] <- d.watr[, 'et.sim.mm']
   
- # for (d in d.all$date.time){
+ # for (d in d.all$date){
     
-    #d.all[d == d.all$date.time , 'sw.5'] <- d.watr[d.watr$date == d, 'sw.5']
-   # d.all[d == d.all$date.time , 'sw.15'] <- d.watr[d.watr$date == d, 'sw.15'][1] 
-   # d.all[d == d.all$date.time , 'sw.30'] <- d.watr[d.watr$date == d, 'sw.30'][1] 
-   # d.all[d == d.all$date.time , 'et.sim.mm'] <- d.watr[d.watr$date == d, 'et.sim.mm'][1] 
+    #d.all[d == d.all$date , 'sw.5'] <- d.watr[d.watr$date == d, 'sw.5']
+   # d.all[d == d.all$date , 'sw.15'] <- d.watr[d.watr$date == d, 'sw.15'][1] 
+   # d.all[d == d.all$date , 'sw.30'] <- d.watr[d.watr$date == d, 'sw.30'][1] 
+   # d.all[d == d.all$date , 'et.sim.mm'] <- d.watr[d.watr$date == d, 'et.sim.mm'][1] 
     
     
  # }
@@ -265,8 +276,8 @@ names(d.watr)[33] <- 'sw.60'
   
   
   names(d.sim)[1] <- 'emis.hetero'
-  d.sim$date.time <- as.Date(d.sim$date.time ,  format="%Y-%m-%d")
-  #d.sim$date.time <- as.Date(d.sim$date.time ,  format="%d/%m/%Y")
+  d.sim$date <- as.Date(d.sim$date ,  format="%Y-%m-%d")
+  #d.sim$date <- as.Date(d.sim$date ,  format="%d/%m/%Y")
  
   
   
@@ -283,10 +294,10 @@ names(d.watr)[33] <- 'sw.60'
   
   
   
-  final.date <- tail(d.sim$date.time )[6]
+  final.date <- tail(d.sim$date )[6]
   
-  frst.date <- which( d.sim$date.time  == start.date.cald )
-  end.date <- which( d.sim$date.time == end.date.cald )
+  frst.date <- which( d.sim$date  == start.date.cald )
+  end.date <- which( d.sim$date == end.date.cald )
   
   d.sim <- d.sim[d.sim$day.cnt >= frst.date
                  # & d.all$day.cnt <= end.date

@@ -8,7 +8,7 @@
 bias.control <- FALSE
 
 # Running averages --  switches
-r.avg <<-  TRUE
+r.avg <<-  FALSE
 
 r.a.switch.swc.30.d.15.cm <<-FALSE
 r.a.switch.herb.agb <<- FALSE

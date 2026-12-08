@@ -67,6 +67,20 @@
   d.all$NEE.mod <-   (1) * d.all$TER.sim - d.all$GPP.sim 
   
   
+  d.all$NPP.sim <- d.all$GPP.sim -  (d.all$maint.resp + d.all$growth.resp) * cv.sq.m.2.ha
+  
+  
+  d.all$NPP.sim.2 <-  cv.sq.m.2.ha *  (
+    d.all$fol.grow
+    + d.all$fru.grow
+    + d.all$fn.rt.grow 
+    + d.all$lst.grow 
+    + d.all$fac.grow
+  ) 
+  
+  d.all$NPP.sim.DM <-  d.all$NPP.sim * 2
+  d.all$NPP.sim.2.DM <-  d.all$NPP.sim * 2
+  
   
   d.all$et.sim <- d.all$et.sim.mm
   

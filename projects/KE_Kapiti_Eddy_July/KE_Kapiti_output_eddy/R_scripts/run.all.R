@@ -17,7 +17,7 @@ source(   'requirements.R')     ; source('params.R') ; source('gg.params.R') ; s
 
 
 
- source('eddy.tform.R')
+# source('eddy.tform.2.R')
 source('biomass.osv.R')
 
 
@@ -33,11 +33,11 @@ source( 'supp.data.in.R') ; print('Ran supp.data.in')
 
 
   
-sim.period <-    intersect( d.sim$date.time , d.eddy.real$date )
+sim.period <-    intersect( d.sim$date , d.eddy.real$date )
   
 
 
-d.all <<- cbind(  d.sim[d.sim$date.time %in% sim.period , ] , d.eddy.real[ d.eddy.real$date  %in% sim.period , ] )
+d.all <<- cbind(  d.sim[d.sim$date %in% sim.period , ] , d.eddy.real[ d.eddy.real$date  %in% sim.period , ] )
 
 
 source('ECT.biomass.in.R')  ; print('Ran ECT.biomass.in')
@@ -49,7 +49,6 @@ source('Smooth.R') ; print('Ran Smooth.R')
 source('periods.define.R')  ; print('Ran periods.define.R')
 
 source('error.decomp.R') ; print('Ran error.decomp.R')
-
 
 source('evaluation.R')  ; print('Ran evaluation.R')
 
@@ -71,6 +70,8 @@ valid8()
 
 {
   
+#metrics.old <- metrics
+  
 metric <-  'kge.bc'
 metric <-  'kge'
 
@@ -79,11 +80,11 @@ print(paste('nRMSEr for SWC 15  is' , metrics[metrics$osv.variable == 'r.a.swc.1
 print(paste('nRMSEr for TER is' , metrics[metrics$osv.variable == "r.a.ter.osv" & metrics$period =="all", metric ] ))
 print(paste('nRMSEr for GPP is' ,  metrics[metrics$osv.variable == "r.a.gpp.osv" & metrics$period =="all", metric ] ))
 print(paste('nRMSEr for NEE is' ,  metrics[metrics$osv.variable == "r.a.nee.osv" & metrics$period =="all", metric ] ))
+print(paste('nRMSE for Herb AGB is' , metrics[metrics$osv.variable == "r.a.herb.agb.osv"  & metrics$period =="all", metric ] ))
 
 
 print(paste('KGE for SWC 5  is' , metrics[metrics$osv.variable == 'r.a.swc.5.cm.osv' & metrics$period =="all", metric ] ))
 print(paste('nRMSEr for SWC 30  is' , metrics[metrics$osv.variable == 'r.a.swc.30.cm.osv' & metrics$period =="all", metric ] ))
-print(paste('nRMSE for Herb AGB is' , metrics[metrics$osv.variable == "r.a.herb.agb.osv"  & metrics$period =="all", metric ] ))
 
 
 # DROUGHT
@@ -169,14 +170,15 @@ print(paste('nRMSEr for NEE is' ,  metrics[metrics$osv.variable == "r.a.nee.osv"
     FALSE
     ,    FALSE
     
-    , TRUE  # LM2 good
+    , FALSE # LM2 good
     ,  FALSE
     
-    , TRUE # LM2 good
-    ,   TRUE # LM3 good
+    , FALSE # LM2 good
+    ,   FALSE # LM3 good
     
     ,  FALSE
     ,   FALSE
+    , TRUE
     
   )
   

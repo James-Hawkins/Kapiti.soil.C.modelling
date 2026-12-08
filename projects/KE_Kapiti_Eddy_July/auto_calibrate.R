@@ -69,7 +69,22 @@ get_pheno_errors <- function(metric_names) {
   return(res)
 }
 
+normalize_soil_layer <- function(soil_layer) {
+  if (is.na(soil_layer) || soil_layer == "" || soil_layer == "NA") return(soil_layer)
+  s <- trimws(as.character(soil_layer))
+  # Guard against Excel auto-converting depth ranges like "10-20" to "Oct-20"
+  month_map <- c(Jan="1", Feb="2", Mar="3", Apr="4", May="5", Jun="6",
+                 Jul="7", Aug="8", Sep="9", Oct="10", Nov="11", Dec="12")
+  m <- str_match(s, "^([A-Za-z]{3})-([0-9]+)$")
+  if (!is.na(m[1, 1])) {
+    mon <- paste0(toupper(substr(m[1, 2], 1, 1)), tolower(substr(m[1, 2], 2, 3)))
+    if (mon %in% names(month_map)) return(paste0(month_map[[mon]], "-", m[1, 3]))
+  }
+  return(s)
+}
+
 find_soil_layer_block <- function(content, soil_layer) {
+  soil_layer <- normalize_soil_layer(soil_layer)
   m <- gregexpr("(?s)<layer\\b.*?/>", content, perl = TRUE)
   if (m[[1]][1] == -1) return(NULL)
   layer_matches <- regmatches(content, m)[[1]]
@@ -118,7 +133,7 @@ update_xml <- function(xml_file, parameter, delta, species_name = NA, direction 
   hit_bound <- FALSE
   
   is_global_species <- str_detect(xml_file, "speciesparameters_GLOBAL")
-  is_event_file <- str_detect(xml_file, "events_eddy.xml")
+  is_event_file <- str_detect(xml_file, "events_eddy")
   
   if (!is.na(param_class) && param_class == "veg.mix") {
     # Special handling for vegetation mix (coordinated Excel + multiple XML update)
@@ -250,7 +265,7 @@ read_xml_value <- function(xml_file, parameter, species_name = NA, param_class =
   lines <- readLines(xml_file, warn = FALSE)
   content <- paste(lines, collapse = "\n")
   is_global_species <- str_detect(xml_file, "speciesparameters_GLOBAL")
-  is_event_file <- str_detect(xml_file, "events_eddy.xml")
+  is_event_file <- str_detect(xml_file, "events_eddy")
   
   if (!is.na(param_class) && param_class == "veg.mix") {
     cmd <- paste("python update_veg_mix.py read", shQuote(species_name))
@@ -300,6 +315,9 @@ read_xml_value <- function(xml_file, parameter, species_name = NA, param_class =
 # Load data and setup baselines
 calibr8_data <- read.csv(calibr8_csv, check.names = FALSE)
 calibr8_data <- calibr8_data[!is.na(calibr8_data$parameter) & calibr8_data$parameter != "", ]
+if ("soil.layer" %in% names(calibr8_data)) {
+  calibr8_data$soil.layer <- sapply(calibr8_data$soil.layer, normalize_soil_layer, USE.NAMES = FALSE)
+}
 
 unique_files <- unique(calibr8_data$file); resolved_files <- setNames(unique_files, unique_files)
 for (f in unique_files) {

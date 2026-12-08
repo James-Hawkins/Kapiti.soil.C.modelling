@@ -262,7 +262,7 @@ def main():
                         species_params['FRACTION_FRUIT'] = max(0.0, 0.999 - fol - root)
 
                 # Update XMLs for this specific hybrid species
-                update_xml_parameters('KE_Kapiti_speciesparameters_GLOBAL_master.xml', xml_species_name, species_params, is_event=False)
+                update_xml_parameters('KE_Kapiti_speciesparameters_GLOBAL_calibr8td.xml', xml_species_name, species_params, is_event=False)
                 update_xml_parameters('KE_Kapiti_events_eddy.xml', xml_species_name, event_params, is_event=True)
 
             wb.Close()

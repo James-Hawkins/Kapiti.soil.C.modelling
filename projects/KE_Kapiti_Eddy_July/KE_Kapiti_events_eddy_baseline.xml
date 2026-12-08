@@ -1,0 +1,176 @@
+<?xml version="1.0" ?>
+
+<ldndcevent>
+<event id="0">
+
+
+
+<comment> 
+
+
+
+
+
+
+
+</comment>
+<!--   
+
+<event type="plant" time="2000-01-01/24" >
+<plant type="HYBRID.SHRUB" >
+<wood treenumber= "35"  dbh="0.15" heightmax="5"  />
+</plant>
+</event>
+
+
+<event type="plant" time="2000-01-01/24" >
+<plant type="TAPAJOS" >
+<wood treenumber= "5"  dbh="0.85" heightmax="15.5"  />
+</plant>
+
+
+<event type="plant" time="2010-01-01/24" >
+<plant type="HYBRID.SHRUB" >
+<wood treenumber= "25.5"  dbh="0.15" heightmax="5"  />
+</plant>
+</event>
+
+
+</event>
+
+
+   HERBACEOUS BIOMASS         -->
+
+
+
+
+<event type="plant" time="2010-01-01/24" >
+<plant type= "HYBRID.ALL">
+<grass initialbiomass="1823" heightmax="0.756061429"  fractionalcover="0.99"  rootingdepth = "1.164015351" />
+</plant>
+</event>
+
+
+<event type="plant" time="2010-01-01/24" >
+<plant type ="BUAF" >
+<wood treenumber="1" dbh="0.80" heightmax="10.0"/>
+</plant>
+</event>
+
+<event type="plant" time="2010-01-01/24" >
+<plant type="HYBRID.SHRUB" >
+<wood treenumber= "25.5"  dbh="0.15" heightmax="5"  />
+</plant>
+</event>
+
+
+
+
+
+<!--      LEGUMINOUS BIOMASS         -->
+
+
+
+
+
+
+
+<!--      WOODY BIOMASS    -->
+
+ 
+
+
+<!--      WOODY BIOMASS         
+
+<event type="plant" time="1990-01-01/24" >
+<plant type= "GRASS.HYBRID.1">
+<grass initialbiomass="1279" heightmax="0.992572"  fractionalcover="1.06667"  rootingdepth = "1.44644" />
+</plant>
+</event>
+
+<event type="plant" time="1990-01-01/24" >
+<plant type= "FORB.HYBRID.1">
+<grass initialbiomass="544" heightmax="0.2"  fractionalcover="0.18"  rootingdepth = "0.5" />
+</plant>
+</event>
+
+
+
+
+<event type="plant" time="1990-01-01/24" >
+<plant type="TAPAJOS" >
+<wood treenumber="2.5" dbh="0.65" heightmax="4.5"/>
+</plant>
+</event>
+
+
+
+
+
+
+-->
+<!--      LEGUMINOUS HERBS        
+
+<event type="plant" time="2015-01-01/24" >
+<plant type="VETCH">
+<crop initialbiomass="600.0" heightmax="0.6"  fractionalcover=".4"  rootingdepth = "0.5" />
+</plant>
+</event>
+
+-->
+
+
+
+<!--      GRAZING          -->
+
+
+
+<!--      WILD HERBIVORES       -->
+<!--  ENTIRE PERIOD  -->
+<event type="graze" schedule ="2010-01-01 -> 2018-00-01" >
+<graze livestock="sheep" headcount="3" grazinghours="12" />
+</event>
+
+<event type="graze" schedule ="2010-01-01 -> 2018-00-01" >
+<graze livestock="cattle" headcount="3.5" grazinghours="8" />
+</event>
+
+
+
+
+<!--  1st Period of bomas -->
+<event type="graze" schedule ="2018-00-02 -> 2019-10-01" >
+<graze livestock="cattle" headcount="10" grazinghours="24" />
+</event>
+
+
+
+<!--  1st - Diffuse period 3 -->
+<event type="graze" schedule ="2019-10-02 -> 2024-02-01" >
+<graze livestock="cattle" headcount="5.5" grazinghours="24" />
+</event>
+
+
+
+<!--  2nd   - Period of bomas -->
+
+<event type="graze" schedule ="2024-02-02 -> 2024-07-01" >
+<graze livestock="cattle" headcount="10" grazinghours="24" />
+</event>
+
+
+
+<!--  2nd - Diffuse period 3 -->
+<event type="graze" schedule ="2024-07-02 -> 2024-12-04" >
+<graze livestock="cattle" headcount="5" grazinghours="24" />
+</event>
+
+
+
+
+
+
+
+
+</event>
+</ldndcevent>

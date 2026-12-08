@@ -54,8 +54,9 @@ update.gen.fig <- function(){
   y.lab.rh <<- 'Relative humidity (%)  '
   y.lab.ws <<- 'Wind speed (m/s)   '
   
-  color.mn.filled <<- 'orange'
-  gg.clim.line.width <<- 0.75
+  color.subs.filled <<- 'orange'
+  color.subs.filled.not.bc <<- 'purple'
+  gg.clim.line.width <<- 0.32
   
   
 }
@@ -65,11 +66,7 @@ update.gen.fig <- function(){
 # Temp
 d.eddy.real$temp.avg.osv
 d.eddy.real[ , 'temp.avg.subs.infd']  <- NA
-d.eddy.real[ , 'temp.avg.mn.infd']  <- NA
 d.eddy.real[ d.eddy.real$variable.status.temp.avg %in%  v.status.subs.filled.all & !is.na(d.eddy.real$variable.status.temp.avg ) , 'temp.avg.subs.infd'] <- d.eddy.real[ d.eddy.real$variable.status.temp.avg  %in%  v.status.subs.filled.all  & !is.na(d.eddy.real$variable.status.temp.avg ), 'temp.avg.osv']
-d.eddy.real[ d.eddy.real$variable.status.temp.avg == v.status.mn.filled & !is.na(d.eddy.real$variable.status.temp.avg ), 'temp.avg.mn.infd'] <- d.eddy.real[ d.eddy.real$variable.status.temp.avg == v.status.mn.filled & !is.na(d.eddy.real$variable.status.temp.avg ), 'temp.avg.osv']
-
-d.eddy.real[ d.eddy.real$variable.status.temp.avg == v.status.mn.filled & !is.na(d.eddy.real$variable.status.temp.avg ), 'plot.temp.avg.osv'] <- NA
 d.eddy.real[ d.eddy.real$variable.status.temp.avg %in%  v.status.subs.filled.all  & !is.na(d.eddy.real$variable.status.temp.avg ), 'plot.temp.avg.osv'] <- NA
 
 update.gen.fig()
@@ -81,8 +78,9 @@ gg.temp.avg <- generic.theme %>% +
     , axis.ticks.x =  element_blank(),
   ) +
   geom_line( aes(x = date, y = temp.avg.osv ) , color = 'grey' , linewidth = gg.clim.line.width ) +
- # geom_line( aes(x = date, y = temp.avg.mn.infd )  , color = 'pink') +
- geom_line( aes(x = date, y = temp.avg.subs.infd )  , color = color.mn.filled , linewidth =  gg.clim.line.width) +
+ geom_line( aes(x = date, y = temp.avg.subs.infd )  , color = color.subs.filled , linewidth =  gg.clim.line.width) +
+  geom_line( aes(x = date, y = temp.avg.osv.bc )  , color =  color.subs.filled.not.bc , linewidth =  gg.clim.line.width * 0.5) +
+  
   ylab(y.lab.temp.avg) 
 
 gg.temp.avg
@@ -91,35 +89,34 @@ gg.temp.avg
 
 # Precip
 d.eddy.real[ , 'precip.subs.infd']  <- NA
-d.eddy.real[ , 'precip.mn.infd']  <- NA
+
 d.eddy.real[ d.eddy.real$variable.status.precip %in%  v.status.subs.filled.all  & !is.na(d.eddy.real$variable.status.precip )  , 'precip.subs.infd'] <- d.eddy.real[ d.eddy.real$variable.status.precip %in%  v.status.subs.filled.all & !is.na(d.eddy.real$variable.status.precip ) , 'precip.osv']
-d.eddy.real[ d.eddy.real$variable.status.precip == v.status.mn.filled & !is.na(d.eddy.real$variable.status.precip ) , 'precip.mn.infd'] <- d.eddy.real[ d.eddy.real$variable.status.precip == v.status.mn.filled & !is.na(d.eddy.real$variable.status.precip ) , 'precip.osv']
 
 d.eddy.real[ d.eddy.real$variable.status.precip != v.status.mn.filled & d.eddy.real$variable.status.precip != v.status.subs.filled & !is.na(d.eddy.real$variable.status.precip ) , 'plot.precip.osv'] <- d.eddy.real[ d.eddy.real$variable.status.precip != v.status.mn.filled & d.eddy.real$variable.status.precip != v.status.subs.filled & !is.na(d.eddy.real$variable.status.precip ) , 'precip.osv']
-d.eddy.real[ d.eddy.real$variable.status.precip == v.status.mn.filled & !is.na(d.eddy.real$variable.status.precip ) , 'plot.precip.osv'] <- NA
 d.eddy.real[ d.eddy.real$variable.status.precip %in%  v.status.subs.filled.all & !is.na(d.eddy.real$variable.status.precip ) , 'plot.precip.osv'] <- NA
 
 update.gen.fig()
 
 gg.precip <- generic.theme %>% +
  geom_line( aes(x = date, y = precip.osv ) , color = 'grey' , linewidth =  gg.clim.line.width) +
- # geom_line( aes(x = date, y = plot.precip.osv ) , color = 'grey' ) +
-#  geom_line( aes(x = date, y = precip.mn.infd )  , color = 'pink') +
-  geom_line( aes(x = date, y = precip.subs.infd )  , color = color.mn.filled , linewidth =  gg.clim.line.width) +
+  geom_line( aes(x = date, y = precip.subs.infd )  , color = color.subs.filled , linewidth =  gg.clim.line.width) +
+  geom_line( aes(x = date, y = precip.osv.bc )  , color =  color.subs.filled.not.bc , linewidth =  gg.clim.line.width * 0.5) +
+  
   ylab(y.lab.precip)
   
 
 gg.precip
 
+
+d.eddy.real$precip.osv
+
 # Radiation
 d.eddy.real[ , 'rg.subs.infd']  <- NA
-d.eddy.real[ , 'rg.mn.infd']  <- NA
 d.eddy.real[ d.eddy.real$variable.status.rg %in% v.status.subs.eo.filled.all & !is.na(d.eddy.real$variable.status.rg ) , 'rg.subs.infd'] <- d.eddy.real[ d.eddy.real$variable.status.rg %in% v.status.subs.eo.filled.all & !is.na(d.eddy.real$variable.status.rg ) , 'rg.osv']
-d.eddy.real[ d.eddy.real$variable.status.rg == v.status.mn.filled & !is.na(d.eddy.real$variable.status.rg ) , 'rg.mn.infd'] <- d.eddy.real[ d.eddy.real$variable.status.rg== v.status.mn.filled & !is.na(d.eddy.real$variable.status.rg ) , 'rg.osv']
 
-d.eddy.real[ d.eddy.real$variable.status.rg != v.status.mn.filled & d.eddy.real$variable.status.rg != v.status.subs.filled & !is.na(d.eddy.real$variable.status.rg ) , 'plot.rg.osv'] <- d.eddy.real[ d.eddy.real$variable.status.rg != v.status.mn.filled & d.eddy.real$variable.status.rg != v.status.subs.filled & !is.na(d.eddy.real$variable.status.rg ) , 'rg.osv']
-d.eddy.real[ d.eddy.real$variable.status.rg == v.status.mn.filled & !is.na(d.eddy.real$variable.status.rg ) , 'plot.rg.osv'] <- NA
+d.eddy.real[ d.eddy.real$variable.status.rg != v.status.subs.filled & !is.na(d.eddy.real$variable.status.rg ) , 'plot.rg.osv'] <- d.eddy.real[ d.eddy.real$variable.status.rg != v.status.mn.filled & d.eddy.real$variable.status.rg != v.status.subs.filled & !is.na(d.eddy.real$variable.status.rg ) , 'rg.osv']
 d.eddy.real[ d.eddy.real$variable.status.rg %in% v.status.subs.eo.filled.all & !is.na(d.eddy.real$variable.status.rg ) , 'plot.rg.osv'] <- NA
+
 
 
 update.gen.fig()
@@ -128,20 +125,17 @@ d.eddy.real[ !is.na(d.eddy.real$rg.subs.infd) , 'rg.subs.infd' ]
 
 gg.rg <- generic.theme %>% +
   geom_line( aes(x = date, y = rg.osv ) , color = 'grey'  , linewidth =  gg.clim.line.width) +
- # geom_line( aes(x = date, y = rg.mn.infd )  , color = 'pink') +
-  geom_line(d.eddy.real[ !is.na(d.eddy.real$rg.subs.infd) , ] , mapping = aes(x = date, y = rg.subs.infd )  , color = color.mn.filled , linewidth =  gg.clim.line.width) +
+  geom_line(d.eddy.real[ !is.na(d.eddy.real$rg.subs.infd) , ] , mapping = aes(x = date, y = rg.subs.infd )  , color = color.subs.filled , linewidth =  gg.clim.line.width) +
+  geom_line( aes(x = date, y = rg.osv.bc )  , color =  color.subs.filled.not.bc , linewidth =  gg.clim.line.width * 0.5) +
   ylab(y.lab.rg)
 
 gg.rg
 
 # Relative humidity
 d.eddy.real[ , 'rh.subs.infd']  <- NA
-d.eddy.real[ , 'rh.mn.infd']  <- NA
 d.eddy.real[ d.eddy.real$variable.status.rh %in% v.status.subs.eo.filled.all & !is.na(d.eddy.real$variable.status.rh ) , 'rh.subs.infd'] <- d.eddy.real[ d.eddy.real$variable.status.rh %in% v.status.subs.eo.filled.all & !is.na(d.eddy.real$variable.status.rh ), 'rh.osv']
-d.eddy.real[ d.eddy.real$variable.status.rh == v.status.mn.filled & !is.na(d.eddy.real$variable.status.rg ) , 'rh.mn.infd'] <- d.eddy.real[ d.eddy.real$variable.status.rh== v.status.mn.filled & !is.na(d.eddy.real$variable.status.rh ), 'rh.osv']
 
 d.eddy.real[ d.eddy.real$variable.status.rh != v.status.mn.filled & d.eddy.real$variable.status.rh != v.status.subs.filled, 'plot.rh.osv'] <- d.eddy.real[ d.eddy.real$variable.status.rh != v.status.mn.filled & d.eddy.real$variable.status.rh != v.status.subs.filled & !is.na(d.eddy.real$variable.status.rh ), 'rh.osv']
-d.eddy.real[ d.eddy.real$variable.status.rh == v.status.mn.filled & !is.na(d.eddy.real$variable.status.rh ), 'plot.rh.osv'] <- NA
 d.eddy.real[ d.eddy.real$variable.status.rh %in% v.status.subs.eo.filled.all & !is.na(d.eddy.real$variable.status.rh ), 'plot.rh.osv'] <- NA
 
 
@@ -149,8 +143,9 @@ d.eddy.real[ d.eddy.real$variable.status.rh %in% v.status.subs.eo.filled.all & !
 update.gen.fig()
 
 gg.rh <- generic.theme %>% +
-  geom_line( aes(x = date, y = plot.rh.osv ) , color = 'grey' , linewidth =  gg.clim.line.width) +
- geom_line( aes(x = date, y = rh.subs.infd )  , color = color.mn.filled , linewidth =  gg.clim.line.width) +
+  geom_line( aes(x = date, y = rh.osv ) , color = 'grey' , linewidth =  gg.clim.line.width) +
+  #geom_line( aes(x = date, y = rh.osv.bc )  , color =  color.subs.filled.not.bc , linewidth =  gg.clim.line.width ) +
+  geom_line( aes(x = date, y = rh.subs.infd )  , color = color.subs.filled , linewidth =  gg.clim.line.width) +
   ylab(y.lab.rh) + theme(
   #  axis.text.x = element_text(angle = 290 , vjust = 0.5 ) 
   )
@@ -163,17 +158,15 @@ d.eddy.real[ , 'ws.subs.infd']  <- NA
 d.eddy.real[ , 'ws.mn.infd']  <- NA
 d.eddy.real[ d.eddy.real$variable.status.ws %in% v.status.subs.eo.filled.all & !is.na(d.eddy.real$variable.status.ws ) , 'ws.subs.infd'] <- d.eddy.real[ d.eddy.real$variable.status.ws %in% v.status.subs.eo.filled.all  & !is.na(d.eddy.real$variable.status.ws ), 'ws.osv']
 
-
 d.eddy.real[ d.eddy.real$variable.status.ws != v.status.subs.filled & !is.na(d.eddy.real$variable.status.ws ), 'plot.ws.osv'] <- d.eddy.real[  d.eddy.real$variable.status.ws != v.status.subs.filled & !is.na(d.eddy.real$variable.status.ws ), 'ws.osv']
 d.eddy.real[ d.eddy.real$variable.status.ws %in% v.status.subs.eo.filled.all & !is.na(d.eddy.real$variable.status.ws ), 'plot.ws.osv'] <- NA
-
-
 
 update.gen.fig()
 
 gg.ws <- generic.theme %>% +
   geom_line( aes(x = date, y = plot.ws.osv ) , color = 'grey', linewidth =  gg.clim.line.width ) +
-  geom_line( aes(x = date, y = ws.subs.infd )  , color = color.mn.filled , linewidth =  gg.clim.line.width) +
+  #geom_line( aes(x = date, y = ws.osv.bc )  , color =  color.subs.filled.not.bc , linewidth =  gg.clim.line.width ) +
+  geom_line( aes(x = date, y = ws.subs.infd )  , color = color.subs.filled , linewidth =  gg.clim.line.width) +
   ylab(y.lab.ws) +
   theme(
     axis.text.x = element_text(angle = 290 , vjust = 0.5 ) 

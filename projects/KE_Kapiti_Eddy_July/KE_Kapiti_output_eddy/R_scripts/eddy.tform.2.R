@@ -38,8 +38,6 @@ d.power$Radiation <- d.power$Radiation * cv.MJ.to.watts
 
 
 
-
-
 # NASA Power - assign dates
 for (r in 1: nrow( d.power)){
   
@@ -291,8 +289,6 @@ d.eddy.daily[ i , 'swc.3.pc.osv' ] <- 100 * mean( na.omit( d.eddy.raw[d.eddy.raw
 
 
 
-
-
 # Data quality control - Replace missing weather observations - calibration period
 {
   
@@ -330,9 +326,21 @@ weather.vars.eddy <- c(
 ,  "temp.max.osv"
 , "rg.osv"
 , "precip.osv"
-, "ws.osv"
 , "rh.osv"
+, "ws.osv"
 
+
+)
+
+weather.vars.eddy.bc <- c(
+  'temp.avg.osv.bc'
+  ,  "temp.min.osv.bc"
+  ,  "temp.max.osv.bc"
+  , "rg.osv.bc"
+  , "precip.osv.bc"
+  , "rh.osv.bc"
+  , "ws.osv.bc"
+  
 )
 
 weather.vars.d.power <<- c(
@@ -364,8 +372,8 @@ weather.vars.subst <- c(
 ,  "temp.max"
 ,  "rg" 
 , "precip" 
-, "ws" 
 , "rh" 
+, "ws" 
 )
 
 
@@ -441,7 +449,7 @@ ratio.sd.npower.temp.avg <- sd(   d.eddy.real[ d.eddy.real$date %in% precip.cmn.
 ratio.sd.npower.temp.min <- sd(   d.eddy.real[ d.eddy.real$date %in% precip.cmn.dates.POWER ,  'temp.min.osv' ]  )   / sd( d.power[d.power$date %in% precip.cmn.dates.POWER , 'temp.min' ] ) 
 ratio.sd.npower.temp.max <- sd(   d.eddy.real[ d.eddy.real$date %in% precip.cmn.dates.POWER ,  'temp.max.osv' ]  )   / sd( d.power[d.power$date %in% precip.cmn.dates.POWER , 'temp.max' ] ) 
 ratio.sd.npower.rg  <- sd(   d.eddy.real[ d.eddy.real$date %in% rad.cmn.dates.POWER  ,   'rg.osv' ]  )   / sd( d.power[d.power$date %in% rad.cmn.dates.POWER , 'rg' ] ) 
-ratio.sd.npower.ws <- sd(   d.eddy.real[ d.eddy.real$date %in% ws.cmn.dates.POWER ,  'ws.osv' ]  )   / sd( d.power[d.power$date %in%  ws.cmn.dates.POWER , 'ws'] ) 
+ratio.sd.npower.ws <-  0.4*sd(   d.eddy.real[ d.eddy.real$date %in% ws.cmn.dates.POWER ,  'ws.osv' ]  )   / sd( d.power[d.power$date %in%  ws.cmn.dates.POWER , 'ws'] ) 
 ratio.sd.npower.rh <- sd(   d.eddy.real[ d.eddy.real$date %in%  rh.cmn.dates.POWER ,  'rh.osv' ]  )   / sd( d.power[d.power$date %in%  rh.cmn.dates.POWER, 'rh' ] ) 
 
 
@@ -571,7 +579,12 @@ ratio.sd.npower.rh <- sd(   d.eddy.real[ d.eddy.real$date %in%  rh.cmn.dates.POW
 
 for (  cv in weather.vars.eddy  ){
   
+  
+
+  
 print(paste('Running variable', cv))
+  
+  cv.bc <- weather.vars.eddy.bc[which(weather.vars.eddy == cv)]
 
 for (r in 1 : nrow(d.eddy.real) ){
   
@@ -580,15 +593,16 @@ for (r in 1 : nrow(d.eddy.real) ){
 if (FALSE){ # Loop testing
     
     # which( d.eddy.real$date == "2024-02-14"  ) 
-    # which( d.eddy.real$date == "2024-02-14"  ) 
+    # which( d.eddy.real$date == "2023-02-14"  ) 
     
-    cv <- weather.vars.eddy[1]
-    r <- 700
+    cv <- weather.vars.eddy[7]
+    # cv <- weather.vars.eddy[7]
+    r <- 1664
 
   }
   
 
-current.day.value <- d.eddy.real[r , cv ] 
+current.day.value <-  d.eddy.real[r , cv ] 
 
 
 # current.day.value <- NA
@@ -608,10 +622,15 @@ current.date <- d.eddy.real[ r , "date" ]
 
 current.subs.var <- weather.vars.subst[  which(  weather.vars.eddy == cv )   ]
 
-current.subs.value.T621 <- NA
-current.subs.value.T678 <- NA
-current.subs.value.T814 <- NA
-current.subs.value.NASA.P <- NA
+current.subs.value.T621.bc <- NA
+current.subs.value.T678.bc <- NA
+current.subs.value.T814.bc <- NA
+current.subs.value.NASA.P.bc <- NA
+
+current.subs.value.T621.ubc <- NA
+current.subs.value.T678.ubc <- NA
+current.subs.value.T814.ubc <- NA
+current.subs.value.NASA.P.ubc <- NA
 
 
 is.NASA.P.only.var <- (current.subs.var %in% subs.vars.NASA.POWER.only)
@@ -620,85 +639,82 @@ is.NASA.P.only.var <- (current.subs.var %in% subs.vars.NASA.POWER.only)
 #  TAHMO 814 (Kapiti supply)
 if ( current.date %in% d.weather.subs.814$date &  !is.NASA.P.only.var  )  {  if (  !is.na( d.weather.subs.814[d.weather.subs.814$date == current.date ,current.subs.var ] )   ) { 
   
-  value <- d.weather.subs.814[d.weather.subs.814$date == current.date ,current.subs.var ]
+  value.ubc <- d.weather.subs.814[d.weather.subs.814$date == current.date ,current.subs.var ]
   
   
-  if (    !bias.control  ) {  current.subs.value.T814 <-  value 
-  
-  } else {
+current.subs.value.T814.ubc <-  value.ubc 
 
 if (cv == 'precip.osv'){   mean <- mn.series.TAHMO.814.precip ; mean.rel.bias <- mn.bias.ta.814.precip ; ratio.sd <- ratio.sd.TAHMO.814.precip  ; mn.osv <- mn.osv.TAHMO.814.precip } 
 if (cv == 'temp.avg.osv'){ mean <- mn.series.TAHMO.814.temp.avg ; mean.rel.bias <- mn.bias.ta.814.mean.temp ; ratio.sd <- ratio.sd.TAHMO.814.temp.avg  ; mn.osv <- mn.osv.TAHMO.814.temp.avg }
 if (cv == 'temp.max.osv'){ mean <- mn.series.TAHMO.814.temp.max ; mean.rel.bias <- mn.bias.ta.814.max.temp ; ratio.sd <- ratio.sd.TAHMO.814.temp.max  ; mn.osv <- mn.osv.TAHMO.814.temp.max }
 if (cv == 'temp.min.osv'){ mean <- mn.series.TAHMO.814.temp.min; mean.rel.bias <- mn.bias.ta.814.min.temp ; ratio.sd <- ratio.sd.TAHMO.814.temp.min ; mn.osv <- mn.osv.TAHMO.814.temp.min }
   
-current.subs.value.T814 <- gen.bias.corrct(   value , mean , mn.osv  , mean.rel.bias ,    ratio.sd )
+current.subs.value.T814.bc <- gen.bias.corrct(   value.ubc , mean , mn.osv  , mean.rel.bias ,    ratio.sd )
 
-}}
+}
 
 
 
 # TAHMO 678
-}else if ( current.date %in% d.weather.subs.678$date &  !is.NASA.P.only.var & is.na(current.subs.value.T814 ) )  {  if (  !is.na( d.weather.subs.678[d.weather.subs.678$date == current.date ,current.subs.var ] )   ) { 
+}else if ( current.date %in% d.weather.subs.678$date &  !is.NASA.P.only.var & is.na(current.subs.value.T814.ubc ) )  {  if (  !is.na( d.weather.subs.678[d.weather.subs.678$date == current.date ,current.subs.var ] )   ) { 
   
-  value <- d.weather.subs.678[d.weather.subs.678$date == current.date ,current.subs.var ]
+  value.ubc <- d.weather.subs.678[d.weather.subs.678$date == current.date ,current.subs.var ]
   
-  if (    !bias.control  ) {  current.subs.value.T678  <-  value 
+   current.subs.value.T678.ubc  <-  value.ubc 
   
-  } else {
   
   if (cv == 'precip.osv'){   mean <- mn.series.TAHMO.678.precip ; mean.rel.bias <- mn.bias.ta.678.precip ; ratio.sd <- ratio.sd.TAHMO.678.precip  ; mn.osv <- mn.osv.TAHMO.678.precip } 
   if (cv == 'temp.avg.osv'){ mean <- mn.series.TAHMO.678.temp.avg ; mean.rel.bias <- mn.bias.ta.678.mean.temp ; ratio.sd <- ratio.sd.TAHMO.678.temp.avg  ; mn.osv <- mn.osv.TAHMO.678.temp.avg }
   if (cv == 'temp.max.osv'){ mean <- mn.series.TAHMO.678.temp.max ; mean.rel.bias <- mn.bias.ta.678.max.temp ; ratio.sd <- ratio.sd.TAHMO.678.temp.max  ; mn.osv <- mn.osv.TAHMO.678.temp.max }
   if (cv == 'temp.min.osv'){ mean <- mn.series.TAHMO.678.temp.min; mean.rel.bias <- mn.bias.ta.678.min.temp; ratio.sd <- ratio.sd.TAHMO.678.temp.min ; mn.osv <- mn.osv.TAHMO.678.temp.min }
   
-  current.subs.value.T678 <- gen.bias.corrct(   value , mean , mn.osv  , mean.rel.bias ,    ratio.sd )
+  current.subs.value.T678.bc <- gen.bias.corrct(   value.ubc , mean , mn.osv  , mean.rel.bias ,    ratio.sd )
   
-}}
+}
 
 
 # TAHMO 621 (Kapiti farmhouse)
-} else if ( current.date %in% d.weather.subs.621$date &  !is.NASA.P.only.var & is.na(current.subs.value.T678 ) )  {  if (  !is.na( d.weather.subs.621[d.weather.subs.621$date == current.date ,current.subs.var ] )   ) { 
+} else if ( current.date %in% d.weather.subs.621$date &  !is.NASA.P.only.var & is.na(current.subs.value.T678.ubc ) )  {  if (  !is.na( d.weather.subs.621[d.weather.subs.621$date == current.date ,current.subs.var ] )   ) { 
   
-  value <- d.weather.subs.621[d.weather.subs.621$date == current.date ,current.subs.var ]
+  value.ubc <- d.weather.subs.621[d.weather.subs.621$date == current.date ,current.subs.var ]
   
-  if (    !bias.control  ) {  current.subs.value.T621  <-  value 
+  current.subs.value.T621.ubc  <-  value.ubc 
   
-  } else {
     
     if (cv == 'precip.osv'){   mean <- mn.series.TAHMO.621.precip ; mean.rel.bias <- mn.bias.ta.621.precip ; ratio.sd <- ratio.sd.TAHMO.621.precip  ; mn.osv <- mn.osv.TAHMO.621.precip } 
     if (cv == 'temp.avg.osv'){ mean <- mn.series.TAHMO.621.temp.avg ; mean.rel.bias <- mn.bias.ta.621.mean.temp ; ratio.sd <- ratio.sd.TAHMO.621.temp.avg  ; mn.osv <- mn.osv.TAHMO.621.temp.avg }
     if (cv == 'temp.max.osv'){ mean <- mn.series.TAHMO.621.temp.max ; mean.rel.bias <- mn.bias.ta.621.max.temp ; ratio.sd <- ratio.sd.TAHMO.621.temp.max  ; mn.osv <- mn.osv.TAHMO.621.temp.max }
     if (cv == 'temp.min.osv'){ mean <- mn.series.TAHMO.621.temp.min; mean.rel.bias <- mn.bias.ta.621.min.temp; ratio.sd <- ratio.sd.TAHMO.621.temp.min ; mn.osv <- mn.osv.TAHMO.621.temp.min }
     
-    current.subs.value.T621 <- gen.bias.corrct(   value , mean , mn.osv  , mean.rel.bias ,    ratio.sd )
+    current.subs.value.T621.bc <- gen.bias.corrct(   value.ubc , mean , mn.osv  , mean.rel.bias ,    ratio.sd )
     
-}}
+}
 
 
 
 # NASA POWER
-} else if(   current.date %in% d.power$date & current.subs.var %in% colnames(d.power) & is.na(current.subs.value.T814 ) & is.na(current.subs.value.T678 ) & is.na(current.subs.value.T621 )   ){   
+} else if(   current.date %in% d.power$date & current.subs.var %in% colnames(d.power) & is.na(current.subs.value.T814.ubc ) & is.na(current.subs.value.T678.ubc ) & is.na(current.subs.value.T621.ubc )   ){   
   
-  value <-  d.power[ d.power$date == current.date ,current.subs.var ] 
+  value.ubc <-  d.power[ d.power$date == current.date ,current.subs.var ] 
   
-  if (    !bias.control  ) { current.subs.value.NASA.P <-  value 
+ current.subs.value.NASA.P.ubc <-  value.ubc 
     
-    } else {
-  
-  if (cv ==  "precip.osv" ){   mean <- mn.series.npower.precip ; mean.rel.bias <- mn.bias.npower.precip ; ratio.sd <- ratio.sd.npower.precip  ; mn.osv <- mn.osv.npower.precip } 
-  if (cv == 'temp.avg.osv' ){   mean <- mn.series.npower.temp.avg ; mean.rel.bias <- mn.bias.npower.temp.mean ; ratio.sd <- ratio.sd.npower.temp.avg  ; mn.osv <- mn.osv.npower.temp.avg }
-  if (cv ==  "temp.min.osv" ){   mean <- mn.series.npower.temp.min ; mean.rel.bias <- mn.bias.npower.temp.min  ; ratio.sd <- ratio.sd.npower.temp.min ; mn.osv <- mn.osv.npower.temp.min  } 
-  if (cv ==  "temp.max.osv" ) {    mean <- mn.series.npower.temp.max ; mean.rel.bias <- mn.bias.npower.temp.max ; ratio.sd <- ratio.sd.npower.temp.max ; mn.osv <- mn.osv.npower.temp.max } 
-  if (cv == "rg" ){     mean <- mn.series.npower.rg ; mean.rel.bias <- mn.bias.npower.rg ; ratio.sd <- ratio.sd.npower.rg  ; mn.osv <- mn.osv.npower.rg }
-  if (cv == "rh" ){    mean <- mn.series.npower.rh ; mean.rel.bias <- mn.bias.npower.rh ; ratio.sd <- ratio.sd.npower.rh ; mn.osv <- mn.osv.npower.rh  } 
-  if (cv == "ws"  ){   mean <- mn.series.npower.ws ; mean.rel.bias <- mn.bias.npower.ws ; ratio.sd <- ratio.sd.npower.ws ; mn.osv <- mn.osv.npower.ws  }
-  
-  
-  
-  current.subs.value.NASA.P <- gen.bias.corrct(   value , mean , mn.osv  , mean.rel.bias ,    ratio.sd )
 
-    }
+
+ 
+ if (cv == weather.vars.eddy[1] ){   mean <- mn.series.npower.temp.avg ; mean.rel.bias <- mn.bias.npower.temp.mean ; ratio.sd <- ratio.sd.npower.temp.avg  ; mn.osv <- mn.osv.npower.temp.avg }
+  if (cv ==  weather.vars.eddy[2] ){   mean <- mn.series.npower.temp.min ; mean.rel.bias <- mn.bias.npower.temp.min  ; ratio.sd <- ratio.sd.npower.temp.min ; mn.osv <- mn.osv.npower.temp.min  } 
+  if (cv ==  weather.vars.eddy[3] ) {    mean <- mn.series.npower.temp.max ; mean.rel.bias <- mn.bias.npower.temp.max ; ratio.sd <- ratio.sd.npower.temp.max ; mn.osv <- mn.osv.npower.temp.max } 
+  if (cv == weather.vars.eddy[4]  ){     mean <- mn.series.npower.rg ; mean.rel.bias <- mn.bias.npower.rg ; ratio.sd <- ratio.sd.npower.rg  ; mn.osv <- mn.osv.npower.rg }
+ if (cv ==   weather.vars.eddy[5] ){   mean <- mn.series.npower.precip ; mean.rel.bias <- mn.bias.npower.precip ; ratio.sd <- ratio.sd.npower.precip  ; mn.osv <- mn.osv.npower.precip } 
+ if (cv == weather.vars.eddy[6]  ){    mean <- mn.series.npower.rh ; mean.rel.bias <- mn.bias.npower.rh ; ratio.sd <- ratio.sd.npower.rh ; mn.osv <- mn.osv.npower.rh  } 
+  if (cv ==  weather.vars.eddy[7]  ){   mean <- mn.series.npower.ws ; mean.rel.bias <- mn.bias.npower.ws ; ratio.sd <- ratio.sd.npower.ws ; mn.osv <- mn.osv.npower.ws  }
+  
+  
+  
+  current.subs.value.NASA.P.bc <- gen.bias.corrct(   value.ubc , mean , mn.osv  , mean.rel.bias ,    ratio.sd )
+
+    
 
 }
   
@@ -710,27 +726,30 @@ print('have set correct value')
 print(paste('have identifid as na for date', current.date))
   
   
-if (  !is.na(current.subs.value.NASA.P )  )  {
+if (  !is.na(current.subs.value.NASA.P.ubc )  )  {
   
-  d.eddy.real[ r , cv ] <- current.subs.value.NASA.P  
+  d.eddy.real[ r , cv ] <- current.subs.value.NASA.P.ubc  
+  d.eddy.real[ r , cv.bc ] <- current.subs.value.NASA.P.bc 
+  
   
   
   if (  cv == weather.vars.eddy[1]  ){  d.eddy.real[ r , 'variable.status.temp.avg' ] <- v.status.subs.filled.NASA.POWER 
   } else if (  cv == weather.vars.eddy[2]  ){  d.eddy.real[ r , 'variable.status.temp.min' ] <- v.status.subs.filled.NASA.POWER 
   } else if (  cv == weather.vars.eddy[3]  ){  d.eddy.real[ r , 'variable.status.temp.max' ] <- v.status.subs.filled.NASA.POWER 
-  } else if (  cv == weather.vars.eddy[4]  ){  d.eddy.real[ r , 'variable.status.precip' ] <- v.status.subs.filled.NASA.POWER 
-  } else if (  cv == weather.vars.eddy[5]  ){  d.eddy.real[ r , 'variable.status.rg' ] <- v.status.subs.filled.NASA.POWER 
-  } else  if (  cv == weather.vars.eddy[6]  ){  d.eddy.real[ r , 'variable.status.ws' ] <- v.status.subs.filled.NASA.POWER  
-  } else if (  cv == weather.vars.eddy[7]  ){  d.eddy.real[ r , 'variable.status.rh' ] <- v.status.subs.filled.NASA.POWER  }
-
+  } else if (  cv == weather.vars.eddy[4]  ){  d.eddy.real[ r , 'variable.status.rg' ] <- v.status.subs.filled.NASA.POWER 
+  } else if (  cv == weather.vars.eddy[5]  ){  d.eddy.real[ r , 'variable.status.precip' ] <- v.status.subs.filled.NASA.POWER 
+  } else if (  cv == weather.vars.eddy[6]  ){  d.eddy.real[ r , 'variable.status.rh' ] <- v.status.subs.filled.NASA.POWER  
+} else  if (  cv == weather.vars.eddy[7]  ){  d.eddy.real[ r , 'variable.status.ws' ] <- v.status.subs.filled.NASA.POWER  }
+ 
   print('have specified status')
   
   
-} else if ( !is.na( current.subs.value.T814 )  ){
+} else if ( !is.na( current.subs.value.T814.ubc )  ){
   
   print(paste('for variable ', cv,'substituting', current.subs.value.2 , 'for date ', current.date ))
   
-  d.eddy.real[ r , cv ] <- current.subs.value.T814 
+  d.eddy.real[ r , cv ] <- current.subs.value.T814.ubc 
+  d.eddy.real[ r , cv.bc ] <- current.subs.value.T814.bc 
   
   
   if (  cv == weather.vars.eddy[1]  ){  d.eddy.real[ r , 'variable.status.temp.avg' ] <- v.status.subs.filled.tahmo.814   
@@ -742,11 +761,12 @@ if (  !is.na(current.subs.value.NASA.P )  )  {
   } 
   
   
-} else if( !is.na(  current.subs.value.T678  )  )    {
+} else if( !is.na(  current.subs.value.T678.ubc  )  )    {
   
   print(paste('for variable ', cv,'substituting', current.subs.value.1 , 'for date ', current.date ))
   
-  d.eddy.real[ r , cv ] <- current.subs.value.T678
+  d.eddy.real[ r , cv ] <- current.subs.value.T678.ubc
+  d.eddy.real[ r , cv.bc ] <- current.subs.value.T678.bc
   
   if (  cv == weather.vars.eddy[1]  ){  d.eddy.real[ r , 'variable.status.temp.avg' ] <- v.status.subs.filled.tahmo.678  
   } else if (  cv == weather.vars.eddy[2]  ){  d.eddy.real[ r , 'variable.status.temp.min' ] <- v.status.subs.filled.tahmo.678  
@@ -758,7 +778,8 @@ if (  !is.na(current.subs.value.NASA.P )  )  {
 }  else if ( !is.na(current.subs.value.T621  )  ) { # IF TAHMO 621 has data
     
     
-d.eddy.real[ r , cv ] <- current.subs.value.T621
+d.eddy.real[ r , cv ] <- current.subs.value.T621.ubc
+d.eddy.real[ r , cv.bc ] <- current.subs.value.T621.bc
 
 if (  cv == weather.vars.eddy[1]  ){  d.eddy.real[ r , 'variable.status.temp.avg' ] <- v.status.subs.filled.tahmo.621 
 } else if (  cv == weather.vars.eddy[2]  ){  d.eddy.real[ r , 'variable.status.temp.min' ] <- v.status.subs.filled.tahmo.621 
@@ -883,28 +904,30 @@ for (d in d.power$date[d.power$date > "2010-01-01"] ) {
   
 }
 
-
-}
-
 d.eddy.real$true.variables <- FALSE
 
 d.eddy.real[ 
   (
-  d.eddy.real$variable.status.precip == "actual"
-   & d.eddy.real$variable.status.temp.avg == "actual"
-  & d.eddy.real$variable.status.temp.min == "actual"
-  & d.eddy.real$variable.status.temp.max == "actual"
-  & d.eddy.real$variable.status.rg == "actual"
-  & d.eddy.real$variable.status.ws == "actual"
-  & d.eddy.real$variable.status.rh == "actual"
+    d.eddy.real$variable.status.precip == "actual"
+    & d.eddy.real$variable.status.temp.avg == "actual"
+    & d.eddy.real$variable.status.temp.min == "actual"
+    & d.eddy.real$variable.status.temp.max == "actual"
+    & d.eddy.real$variable.status.rg == "actual"
+    & d.eddy.real$variable.status.ws == "actual"
+    & d.eddy.real$variable.status.rh == "actual"
   )
   
-,'true.variables'] <- TRUE
+  ,'true.variables'] <- TRUE
 
 
 d.eddy.real$variable.status <- FALSE
 d.eddy.real[  d.eddy.real$true.variables == TRUE  , 'variable.status'] <- TRUE
 
+
+
+
+
+}
 
 
 #summary(d.eddy.real$precip.osv)
@@ -946,6 +969,8 @@ print('Have finished prepping Eddy data ')
 
 stop()
 
+
+
 # Climate data out
 {
 d.eddy.oc <<- d.eddy.real
@@ -953,6 +978,7 @@ d.eddy.oc$day.count <- NA
 start.day.count <- 209
 d.eddy.oc[1, 'day.count'] <- start.day.count
 d.eddy.oc[1, 'year'] <- "2018"
+
 
 for (r in 2:nrow(d.eddy.oc)) {
   
@@ -976,23 +1002,41 @@ d.eddy.oc[r, 'day.count'] <- 1
 
 decimal.round <- 2
 
-d.eddy.clim.out <- data.frame(
+d.eddy.clim.out.ubc <- data.frame(
 
 format(as.Date(d.eddy.oc$date), "%Y")
 , d.eddy.oc$day.count
 
-, round ( d.eddy.oc$temp.avg.osv  , decimal.round ) 
-,  round ( d.eddy.oc$temp.min.osv  , decimal.round ) 
-,  round ( d.eddy.oc$temp.max.osv  , decimal.round ) 
+, round (  d.eddy.oc[,weather.vars.eddy[1]  ] , decimal.round ) 
+,  round ( d.eddy.oc[,weather.vars.eddy[2]  ]  , decimal.round ) 
+,  round ( d.eddy.oc[,weather.vars.eddy[3]  ] , decimal.round ) 
 
-,  round ( d.eddy.oc$rg.osv , decimal.round ) 
+,  round ( d.eddy.oc[,weather.vars.eddy[4]  ] , decimal.round ) 
 
-,  round ( d.eddy.oc$precip.osv , decimal.round ) 
-,  round ( d.eddy.oc$rh.osv , decimal.round ) 
-,  round ( d.eddy.oc$ws.osv , decimal.round ) 
+,  round ( d.eddy.oc[,weather.vars.eddy[5]  ], decimal.round ) 
+,  round (d.eddy.oc[,weather.vars.eddy[6]  ], decimal.round ) 
+,  round ( d.eddy.oc[,weather.vars.eddy[7]  ], decimal.round ) 
 )
 
-colnames( d.eddy.clim.out ) <- c(
+
+d.eddy.clim.out.bc <- data.frame(
+  
+  format(as.Date(d.eddy.oc$date), "%Y")
+  , d.eddy.oc$day.count
+  
+  , round (  d.eddy.oc[,weather.vars.eddy.bc[1]  ] , decimal.round ) 
+  ,  round ( d.eddy.oc[,weather.vars.eddy.bc[2]  ]  , decimal.round ) 
+  ,  round ( d.eddy.oc[,weather.vars.eddy.bc[3]  ] , decimal.round ) 
+  
+  ,  round ( d.eddy.oc[,weather.vars.eddy.bc[4]  ] , decimal.round ) 
+  
+  ,  round ( d.eddy.oc[,weather.vars.eddy.bc[5]  ], decimal.round ) 
+  ,  round (d.eddy.oc[,weather.vars.eddy.bc[6]  ], decimal.round ) 
+  ,  round ( d.eddy.oc[,weather.vars.eddy.bc[7]  ], decimal.round ) 
+)
+
+
+colnames( d.eddy.clim.out.ubc ) <- c(
   '*'
   ,'*'
   , 'tavg'
@@ -1004,6 +1048,8 @@ colnames( d.eddy.clim.out ) <- c(
   , 'wind'
 
 )
+
+colnames( d.eddy.clim.out.bc ) <- colnames( d.eddy.clim.out.ubc ) 
 
 # View(  d.eddy.clim.out)
   
@@ -1050,12 +1096,13 @@ for (d in dates.d.power){
   
 }
 
-# Remove data column
+# Remove date column
 d.eddy.clim.pre.sim.bc <- d.eddy.clim.pre.sim.bc[ which(  colnames(d.eddy.clim.pre.sim.bc) != "date")  ]
 d.eddy.clim.pre.sim.no.bc <- d.eddy.clim.pre.sim.no.bc[ which(  colnames(d.eddy.clim.pre.sim.no.bc) != "date")  ]
 
 
 
+# ROUND
 for (r in 1:nrow(d.eddy.clim.pre.sim)){
 
 d.eddy.clim.pre.sim.no.bc[ r , "tavg"] <- round( d.eddy.clim.pre.sim.no.bc[ r , "tavg"] ,2)
@@ -1094,8 +1141,8 @@ d.eddy.clim.pre.sim.bc <- d.eddy.clim.pre.sim.bc[
 colnames(d.eddy.clim.pre.sim.no.bc) <- colnames(  d.eddy.clim.out )
 colnames(d.eddy.clim.pre.sim.bc) <- colnames(  d.eddy.clim.out )
 
-full.clim.data <- rbind(  d.eddy.clim.pre.sim.no.bc , d.eddy.clim.out  )
-full.clim.data.bc <- rbind(  d.eddy.clim.pre.sim.bc , d.eddy.clim.out  )
+full.clim.data <- rbind(  d.eddy.clim.pre.sim.no.bc , d.eddy.clim.out.ubc )
+full.clim.data.bc <- rbind(  d.eddy.clim.pre.sim.bc , d.eddy.clim.out.bc )
 
 
 #  View(d.eddy.clim.pre.sim.bc)

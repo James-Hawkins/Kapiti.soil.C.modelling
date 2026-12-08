@@ -52,11 +52,11 @@
       
       for (d in r.a.perd.herb.agb :(-r.a.perd.herb.agb )){
         
-        d.all[r   , 'r.a.herb.agb.osv']   <- d.all[r   , 'r.a.herb.agb.osv'] + d.all[r - d  ,  'osv.biom.Mg.ha.ALL'] / (r.a.perd.herb.agb * 2) 
+        d.all[r   , 'r.a.herb.agb.osv']   <- d.all[r   , 'r.a.herb.agb.osv'] + d.all[r - d  ,   'osv.biomass.Mg.ha.MODIS' ] / (r.a.perd.herb.agb * 2) 
         d.all[r   , 'r.a.herb.agb.sim']   <- d.all[r   , 'r.a.herb.agb.sim'] + d.all[r - d  ,  'ag.biom.grass.delta.Mg.ha'] / (r.a.perd.herb.agb * 2) 
       }} 
     
-    
+   
   } 
  
   if (r.a.switch.et){ 
@@ -206,7 +206,7 @@
     d.all[,'r.a.et.osv'] <- 0
     d.all[,'r.a.et.sim'] <- 0
     
-    d.all[,'r.a.herb.agb.osv'] <- d.all[,'osv.biom.Mg.ha.ALL']   
+    d.all[,'r.a.herb.agb.osv'] <- d.all[,'osv.biomass.Mg.ha.yr.MODIS']   
     d.all[,'r.a.herb.agb.sim'] <- d.all[,'ag.biom.grass.delta.Mg.ha']    
     
     d.all[,'r.a.swc.5.cm.osv'] <- d.all[,'swc.3.pc.osv'] 

@@ -27,19 +27,19 @@
   covid.status <- c('Pre-covid' , 'Post-covid' ,'During covid')
   
   
-  d.all[d.all$date.time < covid.start.date  & !is.na(d.all$date.time), 'covid'] <- covid.status[1]
-  d.all[d.all$date.time >= covid.start.date & d.all$date.time <= covid.end.date   & !is.na(d.all$date.time), 'covid'] <- covid.status[3]
-  d.all[d.all$date.time > covid.end.date  & !is.na(d.all$date.time), 'covid'] <- covid.status[2]
+  d.all[d.all$date < covid.start.date  & !is.na(d.all$date), 'covid'] <- covid.status[1]
+  d.all[d.all$date >= covid.start.date & d.all$date <= covid.end.date   & !is.na(d.all$date), 'covid'] <- covid.status[3]
+  d.all[d.all$date > covid.end.date  & !is.na(d.all$date), 'covid'] <- covid.status[2]
   
   
   d.all$omit.period.2 <- FALSE
-  d.all[d.all$date.time > d.gap.2.period.start & d.all$date.time < d.gap.2.period.end & !is.na(d.all$date.time) , 'omit.period.2'] <- TRUE
+  d.all[d.all$date > d.gap.2.period.start & d.all$date < d.gap.2.period.end & !is.na(d.all$date) , 'omit.period.2'] <- TRUE
   
   
   # Periods for model validation
   d.all[ , 'covid.valid'] <- 'NA'
-  d.all[d.all$date.time < covid.start.date  & !is.na(d.all$date.time), 'covid.valid'] <- covid.status[1]
-  d.all[d.all$date.time >  covid.end.valid.date & !is.na(d.all$date.time), 'covid.valid'] <- covid.status[2]
+  d.all[d.all$date < covid.start.date  & !is.na(d.all$date), 'covid.valid'] <- covid.status[1]
+  d.all[d.all$date >  covid.end.valid.date & !is.na(d.all$date), 'covid.valid'] <- covid.status[2]
   
   
   
@@ -53,7 +53,7 @@
   boma.period.mid <<-  "2021-06-15"
   
   d.all$omit.period.2 <- FALSE
-  d.all[d.all$date.time > d.gap.2.period.start & d.all$date.time < d.gap.2.period.end & !is.na(d.all$date.time) , 'omit.period.2'] <- TRUE
+  d.all[d.all$date > d.gap.2.period.start & d.all$date < d.gap.2.period.end & !is.na(d.all$date) , 'omit.period.2'] <- TRUE
   
   
   
@@ -68,21 +68,21 @@
   d.all$period <-   period.normal 
   
   # Dipole
-  d.all[d.all$date.time >= dipole.period.start &  d.all$date.time <=  dipole.period.valid.end & !is.na(d.all$date.time), 'period'] <- period.dipole
+  d.all[d.all$date >= dipole.period.start &  d.all$date <=  dipole.period.valid.end & !is.na(d.all$date), 'period'] <- period.dipole
   
   # Drought
-  d.all[d.all$date.time >  drought.period.start & d.all$date.time <=  drought.period.end & !is.na(d.all$date.time), 'period'] <- period.drought
+  d.all[d.all$date >  drought.period.start & d.all$date <=  drought.period.end & !is.na(d.all$date), 'period'] <- period.drought
   
   
   # Other
-  d.all[ d.all$period  !="drought"  & d.all$period  !="dipole"  &  d.all$date.time <=  drought.period.start & d.all$date.time >=  post.drought.period.end, 'period'] <- period.normal
+  d.all[ d.all$period  !="drought"  & d.all$period  !="dipole"  &  d.all$date <=  drought.period.start & d.all$date >=  post.drought.period.end, 'period'] <- period.normal
   
-  d.all[  d.all$date.time >=  drought.period.end & d.all$date.time <=  post.drought.period.end, 'period'] <- NA
+  d.all[  d.all$date >=  drought.period.end & d.all$date <=  post.drought.period.end, 'period'] <- NA
   
 
-  #d.all[d.all$date.time >  dipole.period.valid.end & d.all$date.time <= drought.period.start & !is.na(d.all$date.time), 'period'] <- period.normal
+  #d.all[d.all$date >  dipole.period.valid.end & d.all$date <= drought.period.start & !is.na(d.all$date), 'period'] <- period.normal
   
-  #d.all[d.all$date.time >  drought.period.end & !is.na(d.all$date.time), 'period'] <- period.normal
+  #d.all[d.all$date >  drought.period.end & !is.na(d.all$date), 'period'] <- period.normal
   
   
   # Agricultural drought method
@@ -97,7 +97,7 @@
   
   d.all[  d.all$r.a.swc.15.30d.cm.sim <= ag.drt.thres.drought  , 'period.ag.drt'] <-  periods.ag.drought[1] 
   d.all[  d.all$r.a.swc.15.30d.cm.sim  >  ag.drt.thres.pluvial  , 'period.ag.drt'] <-  periods.ag.drought[2] 
-  #d.all[  d.all$r.a.swc.15.cm.sim <= 27  , 'period.ag.drt'] <-  periods.ag.drought[3] 
+ # d.all[  d.all$r.a.swc.15.cm.sim <= 27  , 'period.ag.drt'] <-  periods.ag.drought[3] 
   
   
   

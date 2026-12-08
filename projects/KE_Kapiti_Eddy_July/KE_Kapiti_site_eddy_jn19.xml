@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<ldndcsite>
+	<description/>
+	<site id="0" lat="-1.6250000233520723" lon="37.12499991316079">
+		<general/>
+		<soil>
+			<general usehistory="grassland" soil= "clay"  humus="humus" lheight="10.0"     />
+			<layers>
+			
+	
+	
+		
+				<layer depth="20" split="" ph="6.2" scel="0.05" bd="1.32"  norg="0.004" corg="0.02465" clay="0.85" wcmin="109.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.21687"/>
+				<layer depth="40" split="" ph="6.2" scel="0.05" bd="1.32"  norg="0.004" corg="0.02465" clay="0.85" wcmin="109.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.21687"/>
+				<layer depth="50" split="" ph="6.2" scel="0.05" bd="1.32"  norg="0.004" corg="0.02465" clay="0.85" wcmin="109.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.21687"/>
+
+
+				<layer depth="70"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="109.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.2"/>
+				<layer depth="90"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="109.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.2"/>
+				<layer depth="110"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="109.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.2"/>
+				<layer depth="130"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="109.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.2"/>
+				<layer depth="150"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="109.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.2"/>
+				
+				
+				<layer depth="170"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="90.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.22687"/>
+				<layer depth="190"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="90.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.22687"/>
+				<layer depth="210"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="90.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.22687"/>
+				<layer depth="230"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="90.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.22687"/>
+				<layer depth="250"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="90.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.22687"/>
+
+				<layer depth="270"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="90.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.22687"/>
+				<layer depth="290"   split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.004" corg="0.02465" clay="0.85" wcmin="90.01" wcmax="470.594" sand="0.05" silt="0.1" iron="0.01000" sks="0.22687"/>
+
+
+
+
+
+
+				<layer depth="400"  split="" ph="6.2" scel="0.05" bd="1.02"  norg="0.0018" corg="0.03465" clay="0.85" wcmin="98.01" wcmax="500.594" sand="0.1" silt="0.05" iron="0.01000" sks="0.42687"/>
+				<layer depth="500"   split="" ph="6.2" scel="0.05" bd="1.32"  norg="0.0018" corg="0.03465" clay="0.85" wcmin="98.01" wcmax="500.594" sand="0.1" silt="0.05" iron="0.01000" sks="0.42687"/>
+	
+	
+				
+				/>
+			
+
+
+
+
+			</layers>
+		</soil>
+	</site>
+</ldndcsite>
