@@ -91,7 +91,11 @@ global.valid.no.data.label.date <- as.Date("2023-03-15")
   gg.valid.agb.grass.y.ax.lab  <<- 'Grass yield (kg/ha)'
   gg.valid.et.y.lab <<- 'Evapotranspiration (mm/d)'
   gg.valid.lai.y.lab <<- 'Leaf area index'
-  gg.valid.agb.y.lab <<- 'Above-ground biomass (Mg DM/ha/yr)'
+ 
+  gg.valid.hnpp.y.lab <<-   bquote("Above ground herbaceous NPP (kg DM ha"^-1*" yr"^-1*")")
+  gg.valid.npp.y.lab <<-   bquote("Net primary productivity (kg C ha"^-1*" yr"^-1*")")
+  gg.valid.npp.mod.eq.y.lab <<-   bquote("MODIS eq. NPP (kg C ha"^-1*" yr"^-1*")")
+  
   
   gg.valid.leg.y.crd <- 0.78
   gg.valid.leg.x.crd <- 0.55
@@ -163,8 +167,8 @@ global.valid.no.data.label.date <- as.Date("2023-03-15")
   p.br.clr <<- '#87C0FF'
   p.ln.colr.mod.ub <- '#ffa812' #'#ffef00' #'#A7C7E7'
   p.ln.colr.mod.bc <<-  '#ffa812' #'#6B9797' # '#8AFF8A' #'#FFA500' ##4169E1'  
-  p.ln.colr.obsv  <- '#444444'
-  
+  p.ln.colr.obsv  <<- '#444444'
+  p.ln.colr.obsv.bc  <<- 'grey'
  
   
   p.colors <<- c(p.ln.colr.obsv , p.ln.colr.mod.ub  , p.ln.colr.mod.bc )

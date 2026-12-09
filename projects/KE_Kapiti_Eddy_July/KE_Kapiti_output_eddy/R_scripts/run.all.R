@@ -18,7 +18,7 @@ source(   'requirements.R')     ; source('params.R') ; source('gg.params.R') ; s
 
 
 # source('eddy.tform.2.R')
-source('biomass.osv.R')
+source('MODIS.osv.R')
 
 
 # - - - - - - - - - Post LDNDC Run
@@ -71,6 +71,8 @@ valid8()
 {
   
 #metrics.old <- metrics
+  
+  View(metrics)
   
 metric <-  'kge.bc'
 metric <-  'kge'
@@ -153,7 +155,7 @@ print(paste('nRMSEr for NEE is' ,  metrics[metrics$osv.variable == "r.a.nee.osv"
   
   
   # NEE
-  gg.nee.no.labl <- gen.valid.plot( 'r.a.nee.osv'  , 'r.a.nee.sim'  , 'r.a.nee.sim.bc'   , gg.valid.nee.y.ax.lab , global.valid.nee.y.cord.high , global.valid.nee.y.cord.mid  , global.valid.nee.y.cord.bottm ,'no.label' , TRUE,FALSE)
+  gg.nee.no.labl <- gen.valid.plot( 'r.a.nee.osv'  , 'r.a.nee.sim'  , 'r.a.nee.sim.bc'   , gg.valid.nee.y.ax.lab , global.valid.nee.y.cord.high , global.valid.nee.y.cord.mid  , global.valid.nee.y.cord.bottm ,'no.label' , FALSE ,TRUE )
   gg.nee.labl <- gen.valid.plot( 'r.a.nee.osv'  , 'r.a.nee.sim'  , 'r.a.nee.sim.bc'   , gg.valid.nee.y.ax.lab , global.valid.gpp.y.cord.high , global.valid.gpp.y.cord.mid  , global.valid.gpp.y.cord.bottm ,'label', TRUE)
   
   
@@ -165,24 +167,22 @@ print(paste('nRMSEr for NEE is' ,  metrics[metrics$osv.variable == "r.a.nee.osv"
   
   
   # biomass 
-  gg.bio.decomp <-  gg.biom( 
+  gg.biomass <-  gg.biom( 
     
-    FALSE
-    ,    FALSE
-    
-    , FALSE # LM2 good
+   # 'npp'
+     'biom'
     ,  FALSE
-    
-    , FALSE # LM2 good
-    ,   FALSE # LM3 good
-    
-    ,  FALSE
-    ,   FALSE
-    , TRUE
-    
-  )
+      ) # Y var takes one of 'npp' or 'biom'
   
-  gg.bio.decomp 
+  gg.biomass
+  
+  # Modis Equivalent NPP
+  gg.NPP.modis <-  gg.biom( 
+     'npp'
+    ,  FALSE
+  ) # Y var takes one of 'npp' or 'biom'
+  
+  gg.NPP.modis
   
   
 # Climate
@@ -338,6 +338,56 @@ gg.rain.fin <-    gg.rain.temp  %>%   +
 }
   
 
+{
+    gg.validate.biom.labels <- c(
+      'a' 
+      ,'b' 
+     # ,'c' 
+      )
+    
+  gg.biomass.plot  <-   gg.remv.x.lab(  gg.biomass)
+  gg.NPP.modis.plot  <-   gg.NPP.modis  # gg.remv.x.lab(  gg.NPP.modis )
+ 
+    
+  #gg.biomass.plot.koba <- ggarrange(gg.ter.plot , gg.kosalam.ter , widths = c(2.4,0.35 ), nrow = 1) 
+  #gg.NPP.modis.plot.koba <- ggarrange(gg.gpp.plot , gg.kosalam.gpp , widths = c(2.4,0.35 ), nrow = 1) 
+
+    
+    gg.biomass <- ggarrange(
+      
+      
+      gg.biomass.plot
+      , gg.NPP.modis.plot
+      
+   #   , gg.rain.temp 
+      
+      , nrow = 2
+      , labels = gg.validate.biom.labels 
+      , font.label = list(size = 12.5, color = "black", face = "bold")
+      , heights = c(
+        1
+        #,1
+        ,1.35
+        )
+      , label.x = .008575
+      , label.y = c(
+       .995
+      #  , 0.995
+        ,.995
+        )
+    )
+    
+    
+    gg.biomass
+    
+    
+    filename.gg.biomass =  str_c( R.results.dir  ,  'gg.biomass.jpg')
+    
+    dpi.scale.factor.biomass <- 0.8 
+    ggsave(filename = filename.gg.biomass ,      gg.biomass , width = 10.8 * dpi.scale.factor.biomass , height = 6.8 * dpi.scale.factor.biomass, dpi = 1000 )
+    
+    
+  }  # PLOT 1 - NPP and BIOMASS
 
 {
   
@@ -382,7 +432,7 @@ filename.gg.co2.flxs =  str_c( R.results.dir  ,  'gg.co2.flxs.jpg')
 ggsave(filename = filename.gg.co2.flxs,  gg.co2.flxs , width = 10.8, height = 9 , dpi = 1000 )
 
 
-}  # PLOT 1 - TER, GPP, NEE - out
+}  # PLOT 2 - TER, GPP, NEE - out
 
 
 {
@@ -436,9 +486,11 @@ ggsave(filename = filename.gg.co2.flxs,  gg.co2.flxs , width = 10.8, height = 9 
     ggsave(filename =    filename.gg.hydro ,     gg.validate.hydro , width = 7.5 , height = 8 , dpi = 2500  )
  
     
-     }  # PLOT 2 - SWC 5, 15, 30 - out
+     }  # PLOT 3- SWC 5, 15, 30 - out
   
- 
+
+  
+  
  
 { 
   

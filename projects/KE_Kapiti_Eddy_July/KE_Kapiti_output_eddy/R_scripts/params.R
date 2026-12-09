@@ -8,7 +8,7 @@
 bias.control <- FALSE
 
 # Running averages --  switches
-r.avg <<-  FALSE
+r.avg <<-  TRUE
 
 r.a.switch.swc.30.d.15.cm <<-FALSE
 r.a.switch.herb.agb <<- FALSE
@@ -38,6 +38,22 @@ r.a.perd.nee <- 9
 
 
 gap.fill.climate.NASA <<- FALSE
+
+
+# MODIS bias correction
+#' From Wang et al. (2017 ) Table 2
+#' ratio of SDs (MOD to EC flux) of 14/24 = 0.58333
+
+MOD.KGE.alpha <<- 0.5833
+MOD.KGE.beta <<- 1
+
+
+# Conversion coefficients
+cv.C.2.biomass <<- 1 / 0.47
+
+frac.NPP.herb <<- 0.8
+frac.NPP.AG <<- 0.385
+
 
 
 #  source('glob.params.R')

@@ -67,9 +67,13 @@
   d.all$NEE.mod <-   (1) * d.all$TER.sim - d.all$GPP.sim 
   
   
-  d.all$NPP.sim <- d.all$GPP.sim -  (d.all$maint.resp + d.all$growth.resp) * cv.sq.m.2.ha
+  d.all$NPP.sim.MOD.eq <- d.all$GPP.sim -  (
+    d.all$maint.resp
+#    + d.all$growth.resp 
+   # + d.all$transp.resp
+    ) * cv.sq.m.2.ha
   
-  
+
   d.all$NPP.sim.2 <-  cv.sq.m.2.ha *  (
     d.all$fol.grow
     + d.all$fru.grow
@@ -78,15 +82,20 @@
     + d.all$fac.grow
   ) 
   
-  d.all$NPP.sim.DM <-  d.all$NPP.sim * 2
-  d.all$NPP.sim.2.DM <-  d.all$NPP.sim * 2
+  d.all$NPP.sim.DM <-  d.all$NPP.sim 
+  d.all$NPP.sim.2.DM <-  d.all$NPP.sim 
   
   
   d.all$et.sim <- d.all$et.sim.mm
   
   
 
-
+  # HERBACEOUS NPP ONLY
+  d.all$NPP.herb.AG.sim <- frac.NPP.AG *  ( d.all$co2.upt.herb -  d.all$maint.resp.herb - d.all$growth.resp.herb - d.all$transp.resp.herb) * cv.sq.m.2.ha
+  
+  d.all$BIOM.herb.AG.sim <-  cv.C.2.biomass *  frac.NPP.AG * ( d.all$co2.upt.herb -  d.all$maint.resp.herb - d.all$growth.resp.herb - d.all$transp.resp.herb) * cv.sq.m.2.ha
+  
+  
 }
 
 d.all <<- d.all

@@ -34,7 +34,7 @@
   
   for (r in 1:nrow(biases)  ) {
     
-    # test: r <- 8
+    # test: r <- 6
     
     cur.sim.var <- biases[ r, 'sim.variable' ]
     cur.period <- biases[ r, 'period' ]
@@ -80,9 +80,21 @@
     kge.r <-  cor( d.all[ condition.all , osv.var]  , d.all[ condition.all, cur.sim.var] , method = 'pearson')
     kge.a <-  sd.sim  / sd.osv 
     kge.b <- mean.sim / mean.osv
+    
+    # For NEE which centers around zero, calculate normalized bias
+    if (  cur.sim.var == "r.a.nee.sim"  ) {      
+      
+      kge.b.n <- ( mean.sim - mean.osv ) / sd.osv  
+      
+      kge.b <- kge.b.n
+      
+      kge <- 1 - sqrt(   (  kge.r - 1)^2 +  (  kge.a - 1)^2 + (   kge.b.n )^2 )
+      
+      } else {
   
     kge <- 1 - sqrt(   (  kge.r - 1)^2 +  (  kge.a - 1)^2 + (   kge.b- 1)^2 )
     
+      }
     
     biases[ r, 'kge.r'] <-   kge.r
     biases[ r, 'kge.a'] <-    kge.a 
@@ -145,8 +157,7 @@
         
         raw.sim.var <- sim.metric.vars[ which(sim.metric.vars.bc == v)   ]
         
-        
-  
+      
         cur.sim.var <- d.all[ r ,raw.sim.var]
         
          bias.df.cond <- (biases$sim.variable == raw.sim.var & biases$period == cur.period)
@@ -158,8 +169,15 @@
         sd.osv <- biases[ bias.df.cond, 'sd.osv'] 
         sd.sim <- biases[ bias.df.cond, 'sd.sim'] 
         
-        
+        if ( v !=  "r.a.nee.sim.bc"   ) {
+          
         sim.bc <- mean.osv + ( cur.sim.var - mean.sim ) * (sd.osv / sd.sim)
+        
+        } else {
+          
+          sim.bc <- d.all[ r ,  "r.a.ter.sim.bc"] - d.all[ r ,  "r.a.gpp.sim.bc" ]  
+          
+        }
         
         if (  v == "r.a.gpp.sim.bc" &   sim.bc < 0 ){  sim.bc <- 0
         } else  if (  v == "r.a.ter.sim.bc" &   sim.bc < 0 ){  sim.bc <- 0}
@@ -174,7 +192,7 @@
     indicator.bc  <- 'r.a.ter.sim.bc' ; indicator <- 'r.a.ter.sim'
     indicator.bc <-'r.a.swc.5.cm.sim.bc' ;  indicator <- 'r.a.swc.5.cm.sim'
     indicator.bc <-'r.a.gpp.sim.bc' ;  indicator <- 'r.a.gpp.sim'
-    
+    indicator.bc <-'r.a.nee.sim.bc' ;  indicator <- 'r.a.nee.sim'
     
     
     mean(d.all[ !is.na(d.all$period ) & d.all$period == period.dipole , indicator.bc ]) / mean(d.all[!is.na(d.all$period ) & d.all$period == period.dipole, indicator ]) 

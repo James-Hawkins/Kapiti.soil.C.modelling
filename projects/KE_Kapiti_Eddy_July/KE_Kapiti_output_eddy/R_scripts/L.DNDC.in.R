@@ -8,6 +8,8 @@ d.physio.all  <<- read.csv(str_c( R.back , 'KE_Kapiti_physiology-daily.csv'))
 d.watr  <<- read.csv(str_c( R.back , 'KE_Kapiti_watercycle-daily.csv'))
 
 
+
+
 # Rename columns
 names(d.sl.chem)[6] <- 'emis.hetero'
 
@@ -90,20 +92,35 @@ all.grass.species <- c(
   , 'GRASS.HYBRID.2'
   , 'GRASS.HYBRID.3'
   , 'GRASS.HYBRID.4'
+  , 'GRASS.HYBRID.1.JN19'
   
   , 'FORB.HYBRID.1'
   , 'FORB.HYBRID.2'
   , 'FORB.HYBRID.3'
   , 'FORB.HYBRID.4'
+  , 'FORB.HYBRID.1.JN19'
   
   , 'HYBR1'
   , 'HYBRID.ALL'
-  ,  'HYBRID.ALL.jn19'
+  #,  'HYBRID.ALL.jn19'
   
 )
 
 
-all.tree.species <- c(  "BUAF" , "TAPAJOS" , "ACTO" ,  "ACTO_SHRUB" , "TAPAJOS" , 'WHISTL_THORN' , 'WHISTL_THORN2' , 'HYBRID.SHRUB')
+all.tree.species <- c(  
+  "BUAF" 
+  , "TAPAJOS"
+  , "ACTO" 
+  ,  "ACTO_SHRUB" 
+  , "TAPAJOS"
+  , 'WHISTL_THORN'
+  , 'WHISTL_THORN2'
+  , 'HYBRID.SHRUB'
+  
+  )
+
+
+
 
 unique.species <- unique(d.physio.all$species )
 unique.species.grass <- unique(  d.physio.all[d.physio.all$species %in% all.grass.species , 'species'])  
@@ -112,8 +129,8 @@ species.str.id.all <<- ":ALL:"
 
 
 
-d.physio.grass <- d.physio.all
-d.physio.trees <- d.physio.all
+#d.physio.grass <- d.physio.all
+#d.physio.trees <- d.physio.all
 
 #d.physio.grass$co2.upt <-  d.physio.all[ d.physio.all$species == unique.species.grass[1] ,cols.2.add.physio ] + d.physio.all[ d.physio.all$species == unique.species.grass[2] ,cols.2.add.physio ] #+  d.physio.all[ d.physio.all$species == unique.species.grass[3] ,cols.2.add.physio ]
 #d.physio.trees$co2.upt <- d.physio.all[ d.physio.all$species == unique.species.trees[1] ,cols.2.add.physio ] #+ d.physio.all[ d.physio.all$species == unique.species.trees[2] ,cols.2.add.physio ] 
@@ -136,6 +153,7 @@ if (   length(unique(d.physio.all$species )  ) > 1 ) {  d.physio <- d.physio.all
 if (   length(  unique(d.physio.all$species )  ) == 1 ) { unique.species.grass <- append( unique.species.grass ,  species.str.id.all  )} 
 
 d.physio[  , 'ag.biom.grass.delta.kg.m2' ]  <- 0
+d.physio[  , 'ag.biom.delta.kg.m2' ]  <- 0
 
 #if (   length(  unique(d.physio.all$species )  ) > 1 ) {
 
@@ -144,19 +162,32 @@ nrow(d.sl.chem) ; nrow(d.physio)
   
 for (d in d.physio$date )  {
     
-    # d <- d.physio$date[5449]
+     # d <- d.physio$date[5449]
     
-   # d.all.cond.grass <- (d.physio.all$date == d & d.physio.all$species %in% unique.species.grass )
-   # d.all.cond.trees <- (d.physio.all$date == d & d.physio.all$species %in% unique.species.trees)
+    d.all.cond.grass <- (d.physio.all$date == d & d.physio.all$species %in% unique.species.grass )
+    d.all.cond.trees <- (d.physio.all$date == d & d.physio.all$species %in% unique.species.trees)
     
+    
+
     
     #  d.physio[d.physio$date == d , 'ag.biom.grass.kg.m2'] <- sum(d.physio.all[  d.all.cond.grass   ,   'ag.biom.kg.m2' ]  )
     # d.physio[d.physio$date == d , 'bg.biom.grass.kg.m2'] <- sum(d.physio.all[  d.all.cond.grass   ,   'bg.biom.kg.m2' ]  )
     #d.physio[d.physio$date == d , 'lai.sim.grass'] <- sum(d.physio.all[  d.all.cond.grass   ,   'lai.sim' ]  )
     
-    # d.physio[d.physio$date == d , 'co2.upt.grass'] <- sum(d.physio.all[  d.all.cond.grass   ,   'co2.upt' ]  )
-    
-    
+     d.physio[d.physio$date == d , 'co2.upt.herb'] <- sum(d.physio.all[  d.all.cond.grass   ,   'co2.upt' ]  )
+     d.physio[d.physio$date == d , 'maint.resp.herb'] <- sum(d.physio.all[  d.all.cond.grass   ,   'maint.resp' ]  )
+     d.physio[d.physio$date == d , 'transp.resp.herb'] <- sum(d.physio.all[  d.all.cond.grass   ,   'transp.resp' ]  )
+     d.physio[d.physio$date == d , 'growth.resp.herb'] <- sum(d.physio.all[  d.all.cond.grass   ,   'growth.resp' ]  )
+     
+     d.physio[d.physio$date == d , 'co2.upt.wood'] <- sum(d.physio.all[  d.all.cond.trees   ,   'co2.upt.tree' ]  )
+     d.physio[d.physio$date == d , 'maint.resp.wood'] <- sum(d.physio.all[  d.all.cond.trees   ,   'maint.resp.tree' ]  )
+     d.physio[d.physio$date == d , 'transp.resp.wood'] <- sum(d.physio.all[  d.all.cond.trees   ,   'transp.resp.tree' ]  )
+     d.physio[d.physio$date == d , 'growth.resp.wood'] <- sum(d.physio.all[  d.all.cond.trees   ,   'growth.resp.tree' ]  )
+     
+     
+     
+     
+
     # d.physio[d.physio$date == d , 'ag.biom.trees.kg.m2'] <- sum(d.physio.all[    d.all.cond.trees   ,   'ag.biom.kg.m2' ]  )
     # d.physio[d.physio$date == d , 'bg.biom.trees.kg.m2'] <- sum(d.physio.all[    d.all.cond.trees  ,   'bg.biom.kg.m2' ]  )
     # d.physio[d.physio$date == d , 'lai.sim.trees'] <- sum(d.physio.all[  d.all.cond.trees    ,   'lai.sim' ]  )
@@ -165,6 +196,7 @@ for (d in d.physio$date )  {
     
     
     # date <- ordered.dates[d]
+  
     prev.date <- d.physio$date[   (which(d == d.physio$date)-1) ]
     
     delta.ag <- (

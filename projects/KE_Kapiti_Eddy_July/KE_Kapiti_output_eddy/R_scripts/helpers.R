@@ -323,33 +323,59 @@ gg.remv.dims <<- function( plot ){
 }
 
 
-gg.biom <<- function(  LM.1 ,  LS.1,  LM.2 ,  LS.2 ,  LM.3,  LS.3 ,  LM.4 ,  LS.4  , MODIS  ){
+gg.biom <<- function(  y.var ,  bc  ){
   
   test <- function(){
     
-    
-    LM.1 <-  FALSE
-    LS.1 <-  FALSE
   
-    LM.2 <- FALSE
-    LS.2 <- FALSE
+    y.var <- 'npp'
     
-    LM.3 <- FALSE
-    LS.3 <- FALSE
+    y.var <- 'biom'
     
-    LM.4 <- FALSE
-    LS.4 <- FALSE
-    
-    MODIS <- TRUE
+     bc <- TRUE
+     
     
   }
   
   
-  # NPP.sim.2.DM
+  plot.dat <- d.all
+  
+  if ( y.var == 'npp') {
+    
+    # TOTAL NPP
+    
+    # Y var = simulated NPP
+    
+
+    plot.dat$y.var.sim <- plot.dat[, 'NPP.sim.MOD.eq'] * 365 / 1000
+    
+    plot.dat$y.var.MOD <- plot.dat[, 'osv.NPP.Mg.ha.yr.MODIS']
+    plot.dat$y.var.MOD.bc <- plot.dat[, 'osv.NPP.Mg.ha.yr.MODIS.bc']
+    
+
+    y.lab <-   gg.valid.npp.mod.eq.y.lab 
+    
+  } else if ( y.var == 'biom' ){
+    
+    
+    # ABOVEGROUND HERBACEOUS BIOMASS
+    
+    plot.dat$y.var.sim <- plot.dat[, 'BIOM.herb.AG.sim'] * 365 / 1000
+    
+    plot.dat$y.var.MOD <- plot.dat[, 'osv.NPP.AG.herb.Mg.ha.yr.MODIS']
+    plot.dat$y.var.MOD.bc <- plot.dat[, 'osv.NPP.AG.herb.Mg.ha.yr.MODIS.bc']
+    
+    y.lab <-   gg.valid.hnpp.y.lab 
+
+    
+  }
+  
+  
+  #  NPP.sim.2.DM
   
 
   plot  <-   gg.theme  %>%   +  
-    geom_line( d.all , mapping = aes(x = date, y =   ag.biom.grass.delta.Mg.ha, color=     "L-DNDC") 
+    geom_line(   plot.dat , mapping = aes(x = date, y =   y.var.sim , color=     "L-DNDC") 
                , linewidth = p.ln.width 
     ) +
     
@@ -361,15 +387,7 @@ gg.biom <<- function(  LM.1 ,  LS.1,  LM.2 ,  LS.2 ,  LM.3,  LS.3 ,  LM.4 ,  LS.
         
         ,"LM1"  =  "pink" 
         ,"LS1"  =  "yellow"
-        
-        ,"LM2"  =  "purple" 
-        ,"LS2"  =  "orange"
-        
-        ,"LM3"  =  "blue" 
-        ,"LS3"  =  "red"
-        
-        ,"LM4"  =  "grey" 
-        ,"LS4"  =  "brown"
+ 
         
       ) 
       , breaks = c(
@@ -378,14 +396,7 @@ gg.biom <<- function(  LM.1 ,  LS.1,  LM.2 ,  LS.2 ,  LM.3,  LS.3 ,  LM.4 ,  LS.
         ,"LM1" 
         ,"LS1" 
         
-        ,"LM2" 
-        ,"LS2"  
-        
-        ,"LM3" 
-        ,"LS3"  
-        
-        ,"LM4" 
-        ,"LS4" 
+
         
       ) 
     )  + 
@@ -407,6 +418,7 @@ gg.biom <<- function(  LM.1 ,  LS.1,  LM.2 ,  LS.2 ,  LM.3,  LS.3 ,  LM.4 ,  LS.
       axis.title.y.right = element_blank() , 
       axis.text.y.right = element_blank() ,
       axis.ticks.y.right = element_blank() ,
+      axis.title.y.left = element_text( size = 9) , 
       axis.text.x = element_text(angle = 90 ,  ) , 
       #  legend.title = element_blank() ,
       panel.grid.major = element_blank(),
@@ -415,127 +427,29 @@ gg.biom <<- function(  LM.1 ,  LS.1,  LM.2 ,  LS.2 ,  LM.3,  LS.3 ,  LM.4 ,  LS.
       , strip.background = element_rect(color='black', fill='white', size= gg.valid.panel.border.line.thickness, linetype="solid")
       , strip.text.x = element_text(size =  gg.valid.facet.text.size , color = 'black' )
     ) +
-    ylab(gg.valid.agb.y.lab ) 
+    ylab(  y.lab ) 
   
 
-#plot  <-#  plot  %>% +  
-    #geom_line(d.all , mapping = aes(x = date, y = osv.biomass.Mg.ha.yr.MODIS  ) , color = p.ln.colr.mod.ub
-       #          , linewidth = p.ln.width 
-  #  ) 
- # geom_point(d.all , mapping = aes(x = date, y = osv.biom.Mg.ha.LM1  , color = 'LM1') 
-             # , linewidth = p.ln.width 
-#  ) +
-  #  geom_point(d.all , mapping = aes(x = date, y = osv.biom.Mg.ha.LM2  , color = 'LM2') 
-  #        , linewidth = p.ln.width 
-#) +
- # geom_point(d.all , mapping = aes(x = date, y = osv.biom.Mg.ha.LM3  , color = 'LM3') 
-             # , linewidth = p.ln.width 
-#  ) +
-#  geom_point(d.all , mapping = aes(x = date, y = osv.biom.Mg.ha.LM4  , color = 'LM4') 
-             # , linewidth = p.ln.width 
- # ) +
- # geom_point(d.all , mapping = aes(x = date, y = osv.biom.Mg.ha.LS1  , color = 'LM1') 
-            # , linewidth = p.ln.width 
- # ) +
- # geom_point(d.all , mapping = aes(x = date, y = osv.biom.Mg.ha.LS2  , color = 'LM2') 
-             # , linewidth = p.ln.width 
- # ) +
- # geom_point(d.all , mapping = aes(x = date, y = osv.biom.Mg.ha.LS3  , color = 'LM3') 
-             # , linewidth = p.ln.width 
- # ) +
- # geom_point(d.all , mapping = aes(x = date, y = osv.biom.Mg.ha.LS4  , color = 'LM4') 
-             # , linewidth = p.ln.width 
- # ) 
 
-if ( MODIS == TRUE ){
+  
   plot  <-  plot  %>% +  
-    geom_line(d.all , mapping = aes(x = date, y = osv.biomass.Mg.ha.yr.MODIS  ) , color = p.ln.colr.obsv
+    geom_line(  plot.dat , mapping = aes(x = date, y = y.var.MOD ) , color = p.ln.colr.obsv
               , linewidth = p.ln.width 
     ) 
-}
-
-if ( LM.1 == TRUE ){
-plot  <-       plot   %>%   +  
-geom_point( aes(x = date, y =  osv.biom.Mg.ha.LM1 , color =  "LM1" ) 
-         , size = gg.biom.ln.width
-) 
-
-#plot 
-
-}
-  
-if ( LS.1 == TRUE ){
-plot  <-       plot   %>%   +  
-geom_point( aes(x = date, y = osv.biom.Mg.ha.LS1 , color =  "LS1" ) 
-           , linewidth = gg.biom.ln.width
-) 
-}
   
   
-if ( LM.2 == TRUE ){
-  
-plot  <-  plot   %>%   + 
-  geom_point( aes( x = date, y = osv.biom.Mg.ha.LM2 , color =  'LM2') 
-   , linewidth = gg.biom.ln.width
-  ) 
-
-
-}
-  
-if ( LS.2 == TRUE ){
-
-
-  plot  <-  plot   %>%   + 
-    geom_point( aes( x = date, y = osv.biom.Mg.ha.LS2 , color =  'LS2') 
-                , linewidth = gg.biom.ln.width
-    ) 
-
-}
-
-
-  
-if ( LM.3 == TRUE ){
-
-
-plot  <-  plot   %>%   + 
-  geom_point( aes( x = date, y = osv.biom.Mg.ha.LM3 , color =  'LM3') 
-              , linewidth = gg.biom.ln.width 
-  ) 
-
-}
-  
-
-if ( LS.3 == TRUE ){
-
-
-  plot  <-  plot   %>%   + 
-    geom_point( aes( x = date, y = osv.biom.Mg.ha.LS3 , color =  'LS3') 
-                , linewidth = gg.biom.ln.width
-    ) 
-
-}
-  
-  if ( LM.4 == TRUE ){
+  if ( bc == TRUE ){
     
-
-    plot  <-  plot   %>%   +  
-     
-      geom_point( aes( x = date, y = osv.biom.Mg.ha.LM4 , color =   "LM4") 
-                  , linewidth = gg.biom.ln.width
+    
+    plot  <-  plot  %>% +  
+      geom_line( plot.dat , mapping = aes(x = date, y = y.var.MOD.bc   ) , color = p.ln.colr.obsv.bc
+                , linewidth = p.ln.width 
       ) 
+    
     
   }
   
-if ( LS.4 == TRUE ){
 
-
-plot  <-  plot      %>%   +  
-  
-  geom_point( aes( x = date, y = osv.biom.Mg.ha.LS4 , color =   "LS4") 
-              , linewidth = gg.biom.ln.width
-  ) 
-
-}
 
 return (  plot )
   
@@ -1068,7 +982,7 @@ gen.bias.corrct <<- function( value , mean ,mn.osv  ,  mean.rel.bias ,    ratio.
   
   # Test:  value <- 4 ; mean <- 3 ; mn.osv <- 3.2 ; mean.rel.bias <- 1.1 ; ratio.sd <- 0.1
   
-  value.bc <- value / mean.rel.bias
+  value.bc <- value #/ mean.rel.bias
   
   bias.corrected <-   (  value.bc - mean ) *   ratio.sd + mn.osv  
   

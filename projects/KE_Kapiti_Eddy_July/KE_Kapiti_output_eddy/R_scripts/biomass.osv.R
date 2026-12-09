@@ -78,7 +78,12 @@ rownames(modis) <- NULL
 #  View(modis)
 
 # 0.0001 converts raw pixel value to kg/m2/8 day period
-modis$biom.osv.kg.ha.d <-  2 * modis$npp * cv.sq.m.2.ha * ( 1 / 8) 
+modis$NPP.osv.kg.ha.d <-  modis$npp * cv.sq.m.2.ha * ( 1 / 8) 
+modis$NPP.osv.Mg.ha.d <-  modis$biom.osv.kg.ha.d / 1000
+modis$NPP.osv.Mg.ha.yr <- modis$biom.osv.Mg.ha.d * 365
+
+
+modis$biom.osv.kg.ha.d <-  cv.C.2.biomass * modis$npp * cv.sq.m.2.ha * ( 1 / 8) 
 modis$biom.osv.Mg.ha.d <-  modis$biom.osv.kg.ha.d / 1000
 modis$biom.osv.Mg.ha.yr <- modis$biom.osv.Mg.ha.d * 365
 

@@ -104,8 +104,8 @@
       kge.bc.b.mod <-   ( avg.sim.bc - avg.osv ) /  sd.osv 
       
       
-      kge <- 1 - sqrt(   (  kge.r - 1)^2 +  (  kge.a - 1)^2 + (    kge.b.mod  - 0)^2 )
-      kge.bc <- 1 - sqrt(   (  kge.bc.r - 1)^2 +  (  kge.bc.a - 1)^2 + (   kge.bc.b.mod - 0)^2 )
+      kge <- 1 - sqrt(   (  kge.r - 1)^2 +  (  kge.a - 1)^2 + (    kge.b.mod  )^2 )
+      kge.bc <- 1 - sqrt(   (  kge.bc.r - 1)^2 +  (  kge.bc.a - 1)^2 + (   kge.bc.b.mod )^2 )
       
       # 
       kge.b <- kge.b.mod
